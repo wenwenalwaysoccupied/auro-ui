@@ -1,0 +1,17 @@
+{
+  "name": "@auro/docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5173 --strictPort"
+  },
+  "dependencies": {
+    "@aurorz/ui": "workspace:*",
+    "@aurorz/utils": "workspace:*",
+    "vue": "^3.5.26",
+    "vue-router": "^4.5.0"
+  }
+}

@@ -4,7 +4,8 @@
 
 ```sh
 pnpm install
-pnpm dev
+pnpm dev:docs  # 5173 文档演示
+pnpm dev:site  # 5174 开发者测试
 pnpm lint
 pnpm typecheck
 pnpm test
@@ -24,9 +25,13 @@ pnpm check
 
 pre-commit 使用 lint-staged 检查暂存文件；commit-msg 使用 Commitlint。CI 重新执行全量检查，不依赖本地 hook。对外能力变更需要通过 `pnpm changeset` 记录发布意图。
 
-## 组件测试页
+## 文档与开发者测试页
 
-直接编辑 apps/site/src/App.vue，按需导入要测试的组件和对应样式。默认只放 Button 和 Dropdown，无自动示例加载、选择器或页面布局样式。pnpm dev 先构建包再启动页面；site 从 pnpm workspace 包入口加载产物，不配置源码别名，也不承载文档页面。修改库源码后运行 pnpm --filter @aurorz/ui build 更新产物；单元测试验证源码行为，浏览器测试检查当前 site 的包导入与交互。
+pnpm dev 或 pnpm dev:docs 启动 5173 文档演示站，文档组件示例集中在 apps/docs/src/examples/components，API 在 apps/docs/src/examples/component-api.ts，工具函数示例在 apps/docs/src/examples/utils。源码展示读取实际渲染的同一 SFC。pnpm build:docs 生成文档静态产物。
+
+5174 site 面向开发者：
+
+直接编辑 apps/site/src/App.vue，按需导入要测试的组件和对应样式。默认只放 Button 和 Dropdown，无自动示例加载、选择器或页面布局样式。pnpm dev:site 先构建包再启动 5174 页面；site 从 pnpm workspace 包入口加载产物，不配置源码别名，也不承载文档页面。修改库源码后运行 pnpm --filter @aurorz/ui build 更新产物；单元测试验证源码行为，浏览器测试检查当前 site 的包导入与交互。
 
 ## 覆盖率
 

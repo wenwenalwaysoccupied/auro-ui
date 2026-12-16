@@ -10,7 +10,7 @@
   },
   "scripts": {
     "prepare": "node scripts/prepare.mjs",
-    "dev": "pnpm dev:site",
+    "dev": "pnpm dev:docs",
     "dev:site": "pnpm build && pnpm --filter @auro/site dev",
     "build": "pnpm --filter @aurorz/utils build && pnpm --filter @aurorz/ui build",
     "lint": "pnpm lint:code && pnpm lint:style && pnpm spellcheck",
@@ -25,13 +25,15 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "check:package": "node scripts/check-package.mjs",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm build && pnpm test:e2e && pnpm check:package",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm build && pnpm --filter @auro/docs build && pnpm test:e2e && pnpm check:package",
     "commit": "node scripts/commit.mjs",
     "changeset": "changeset",
     "version:packages": "changeset version",
     "release:publish": "node scripts/publish.mjs",
     "release:next": "node scripts/prerelease.mjs",
-    "check:changeset": "node scripts/check-changeset.mjs"
+    "check:changeset": "node scripts/check-changeset.mjs",
+    "dev:docs": "pnpm build && pnpm --filter @auro/docs dev",
+    "build:docs": "pnpm build && pnpm --filter @auro/docs build"
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.0",

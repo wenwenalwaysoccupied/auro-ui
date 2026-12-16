@@ -1,0 +1,178 @@
+.auro-doc-heading {
+  margin-bottom: 40px;
+}
+
+.auro-doc-heading :where(h1) {
+  margin: 0 0 24px;
+  font-size: 36px;
+  line-height: 1.4;
+  letter-spacing: -1px;
+  font-weight: 600;
+  color: #20242c;
+}
+
+.auro-doc-heading :where(h1 > span) {
+  margin-left: 14px;
+  color: #667085;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.auro-doc-heading :where(nav) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  border-bottom: 1px solid #eaecf0;
+}
+
+.auro-doc-heading :where(button) {
+  padding: 0 0 14px;
+  border: 0;
+  background: transparent;
+  color: #596273;
+  font-size: 15px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.auro-doc-heading :where(button:hover) {
+  color: #20242c;
+}
+
+.auro-doc-example,
+.auro-api__section {
+  scroll-margin-top: 94px;
+}
+
+.auro-doc-example > :where(h2),
+.auro-api__section > :where(h2) {
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+  color: #20242c;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.auro-api__section {
+  margin-top: 52px;
+}
+
+.auro-api__section :where(h2 > span) {
+  margin-left: 8px;
+  color: #9299a4;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.auro-api__scroll {
+  overflow-x: auto;
+  border: 1px solid #e6e9ef;
+  border-radius: 8px;
+}
+
+.auro-api__table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  color: #475467;
+  text-align: left;
+  font: 15px/1.85 var(--au-font);
+}
+
+.auro-api__table :where(th) {
+  padding: 13px 18px;
+  background: #f9fafb;
+  color: #344054;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.auro-api__table :where(td) {
+  padding: 18px;
+  border-top: 1px solid #eaecf0;
+  vertical-align: top;
+}
+
+.auro-api__table :where(td:first-child) {
+  width: 16%;
+  color: #20242c;
+  white-space: nowrap;
+}
+
+.auro-api__table :where(td:nth-child(2)) {
+  width: 42%;
+  min-width: 220px;
+}
+
+.auro-api__table :where(td:nth-child(3)) {
+  width: 26%;
+  min-width: 180px;
+}
+
+.auro-api__table :where(td:last-child) {
+  min-width: 90px;
+}
+
+.auro-api__table :where(code) {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  overflow-wrap: anywhere;
+  font:
+    14px/1.8 SFMono-Regular,
+    Consolas,
+    monospace;
+}
+
+.auro-api__table--members :where(td:nth-child(2)) {
+  width: 33%;
+}
+
+.auro-api__table--members :where(td:nth-child(3)) {
+  width: auto;
+}
+
+.auro-api__type {
+  margin-top: 24px;
+}
+
+.auro-api__type > :where(h3) {
+  margin: 0 0 16px;
+  color: #344054;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.auro-api__notes {
+  padding-left: 20px;
+  color: #596273;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.auro-api__notes :where(li + li) {
+  margin-top: 12px;
+}
+
+@media (width <= 720px) {
+  .auro-doc-heading :where(h1) {
+    font-size: 30px;
+  }
+
+  .auro-doc-heading :where(h1 > span) {
+    font-size: 22px;
+  }
+
+  .auro-doc-heading :where(nav) {
+    gap: 22px;
+  }
+
+  .auro-doc-example,
+  .auro-api__section {
+    scroll-margin-top: 130px;
+  }
+}

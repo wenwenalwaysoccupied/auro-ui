@@ -1,0 +1,181 @@
+@import url('./api.css');
+
+.auro-input-demo {
+  width: min(100%, 380px);
+}
+
+.auro-demo-section {
+  margin-top: 32px;
+}
+
+.auro-demo-section > h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.auro-demo-description {
+  margin: 0;
+  color: #667085;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.auro-demo-section :where(.auro-example) {
+  margin-top: 20px;
+}
+
+.auro-demo-note {
+  color: var(--au-color-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 16px 0 0;
+}
+
+.auro-mini-brand {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: -5px;
+  padding-right: 5px;
+}
+
+.auro-mini-brand span {
+  color: var(--au-color-primary);
+}
+
+.auro-menu-demo {
+  width: 100%;
+}
+
+.auro-project-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.auro-project-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #b9c7b1;
+}
+
+.auro-example {
+  border: 1px solid var(--au-color-border);
+  border-radius: 8px;
+  background: var(--au-color-surface);
+  overflow: hidden;
+  margin: 24px 0;
+}
+
+.auro-example__heading {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--au-color-border);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.auro-example__preview {
+  padding: 28px;
+}
+
+.auro-example__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px 8px 24px;
+  border-top: 1px solid var(--au-color-border);
+  color: var(--au-color-muted);
+  font-size: 13px;
+}
+
+.auro-example__tools > div {
+  display: flex;
+  gap: 4px;
+}
+
+.auro-example__code {
+  margin: 0;
+  padding: 24px;
+  overflow: auto;
+  color: #e4e6da;
+  background: #242a27;
+  font:
+    14px/1.8 SFMono-Regular,
+    Consolas,
+    monospace;
+}
+
+.auro-side-menu-demo {
+  width: 220px;
+}
+
+.auro-scroll-demo-row {
+  padding: 12px;
+  border-bottom: 1px solid var(--au-color-border);
+  margin: 0;
+  font-size: 15px;
+}
+
+.auro-file-label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  margin-top: 18px;
+}
+
+.auro-file-label input {
+  max-width: 100%;
+}
+
+@media (width <= 720px) {
+  .auro-example__preview {
+    padding: 18px;
+  }
+}
+
+.auro-carousel-demo__settings {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 24px;
+  color: #475467;
+  font-size: 15px;
+}
+
+.auro-carousel-demo__settings :where(label) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.auro-carousel-demo__settings :where(select) {
+  padding: 7px 30px 7px 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  background-color: #fff;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.auro-carousel-demo__settings :where(input) {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--au-color-primary);
+}
+
+.auro-carousel-demo__settings :where(input, select):focus-visible {
+  outline: 3px solid var(--au-color-focus);
+  outline-offset: 3px;
+}

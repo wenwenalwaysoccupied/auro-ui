@@ -5,7 +5,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   reporter: [['list'], ['html', { open: 'never' }]],
-  use: { baseURL: 'http://127.0.0.1:5173', trace: 'retain-on-failure' },
+  use: { baseURL: 'http://127.0.0.1:5174', trace: 'retain-on-failure' },
   projects: [
     {
       name: 'chromium',
@@ -17,10 +17,16 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: 'pnpm dev:site',
+      command: 'pnpm dev:docs',
       url: 'http://127.0.0.1:5173',
       reuseExistingServer: !process.env.CI,
-      timeout: 30000,
+      timeout: 60000,
+    },
+    {
+      command: 'pnpm dev:site',
+      url: 'http://127.0.0.1:5174',
+      reuseExistingServer: !process.env.CI,
+      timeout: 60000,
     },
   ],
 });
