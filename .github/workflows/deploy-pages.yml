@@ -1,3 +1,4 @@
+# Build and deploy the documentation site.
 name: Deploy docs to GitHub Pages
 
 on:
