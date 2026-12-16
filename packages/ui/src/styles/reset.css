@@ -1,0 +1,17 @@
+/* Optional document reset. Import explicitly; component styles never load this file. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}

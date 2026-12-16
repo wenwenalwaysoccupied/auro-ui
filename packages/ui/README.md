@@ -1,0 +1,40 @@
+# Auro UI
+
+面向 Vue 3.5 的组件库，支持完整类型、按需导入和独立样式。
+
+当前版本为本地 beta 基线，正式安装方式以 npm 实际发布状态为准。
+
+```sh
+pnpm add @aurorz/ui@next vue
+```
+
+```ts
+import { Button } from '@aurorz/ui/button';
+import '@aurorz/ui/button/style.css';
+```
+
+## 运行环境
+
+Node.js 20.19+；组件需要 Vue 3.5+；纯工具可在 Node 环境使用，浏览器能力需现代浏览器。
+
+## 入口
+
+默认命名导出与 Vue 插件；组件子路径；hooks；directives；style.css；reset.css；兼容名称入口 compat。
+
+ESM 与 CJS 均附带对应类型声明。运行本仓库的 pnpm dev 可启动本地组件测试页，通过工作区包检查组件交互。
+
+## 组件
+
+- 基础与布局：Button、Input、Icon、Space、Layout、LayoutHeader、Scrollbar。
+- 表单：Select、Radio、RadioGroup、Checkbox、CheckboxGroup、Switch、Transfer。
+- 导航：HeaderMenu、Menu、Dropdown。
+- 数据展示：Table、QueryTable、Tag、Carousel、Tree。
+- 反馈与业务：Alert、Modal、Login、VerificationCode。
+
+Select 支持单选、多选、搜索、清空和禁用选项；Tree 支持选中、展开、父子关联或独立勾选及搜索；Transfer 支持左右移动、两侧搜索、全选和禁用项。表单值由调用方通过 v-model 接收；Alert 的关闭事件由调用方控制可见性。
+
+组件样式可使用统一入口 `@aurorz/ui/style.css`，也可从 `@aurorz/ui/select/style.css` 等组件子路径导入；Tree 与 Transfer 的样式入口包含依赖样式。组件支持服务端渲染，Select 与 Dropdown 的浮层在客户端打开后挂载到 body。
+
+## License
+
+MIT © aurorz

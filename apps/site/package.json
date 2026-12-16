@@ -1,0 +1,13 @@
+{
+  "name": "@auro/site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@aurorz/ui": "workspace:*",
+    "vue": "^3.5.26"
+  }
+}

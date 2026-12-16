@@ -1,0 +1,340 @@
+{
+  "name": "@aurorz/ui",
+  "version": "1.0.0-beta.0",
+  "description": "Auro UI — Vue 3 components with thoughtful defaults",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./hooks": {
+      "import": {
+        "types": "./dist/hooks.d.ts",
+        "default": "./dist/hooks.js"
+      },
+      "require": {
+        "types": "./dist/hooks.d.cts",
+        "default": "./dist/hooks.cjs"
+      }
+    },
+    "./directives": {
+      "import": {
+        "types": "./dist/directives.d.ts",
+        "default": "./dist/directives.js"
+      },
+      "require": {
+        "types": "./dist/directives.d.cts",
+        "default": "./dist/directives.cjs"
+      }
+    },
+    "./compat": {
+      "import": {
+        "types": "./dist/compat.d.ts",
+        "default": "./dist/compat.js"
+      },
+      "require": {
+        "types": "./dist/compat.d.cts",
+        "default": "./dist/compat.cjs"
+      }
+    },
+    "./style.css": "./dist/style.css",
+    "./reset.css": "./dist/reset.css",
+    "./theme.less": "./src/styles/theme.less",
+    "./button": {
+      "import": {
+        "types": "./dist/components/button.d.ts",
+        "default": "./dist/button.js"
+      },
+      "require": {
+        "types": "./dist/components/button.d.cts",
+        "default": "./dist/button.cjs"
+      }
+    },
+    "./button/style.css": "./dist/styles/button.css",
+    "./input": {
+      "import": {
+        "types": "./dist/components/input.d.ts",
+        "default": "./dist/input.js"
+      },
+      "require": {
+        "types": "./dist/components/input.d.cts",
+        "default": "./dist/input.cjs"
+      }
+    },
+    "./input/style.css": "./dist/styles/input.css",
+    "./space": {
+      "import": {
+        "types": "./dist/components/space.d.ts",
+        "default": "./dist/space.js"
+      },
+      "require": {
+        "types": "./dist/components/space.d.cts",
+        "default": "./dist/space.cjs"
+      }
+    },
+    "./space/style.css": "./dist/styles/space.css",
+    "./icon": {
+      "import": {
+        "types": "./dist/components/icon.d.ts",
+        "default": "./dist/icon.js"
+      },
+      "require": {
+        "types": "./dist/components/icon.d.cts",
+        "default": "./dist/icon.cjs"
+      }
+    },
+    "./icon/style.css": "./dist/styles/icon.css",
+    "./header-menu": {
+      "import": {
+        "types": "./dist/components/header-menu.d.ts",
+        "default": "./dist/header-menu.js"
+      },
+      "require": {
+        "types": "./dist/components/header-menu.d.cts",
+        "default": "./dist/header-menu.cjs"
+      }
+    },
+    "./header-menu/style.css": "./dist/styles/header-menu.css",
+    "./menu": {
+      "import": {
+        "types": "./dist/components/menu.d.ts",
+        "default": "./dist/menu.js"
+      },
+      "require": {
+        "types": "./dist/components/menu.d.cts",
+        "default": "./dist/menu.cjs"
+      }
+    },
+    "./menu/style.css": "./dist/styles/menu.css",
+    "./modal": {
+      "import": {
+        "types": "./dist/components/modal.d.ts",
+        "default": "./dist/modal.js"
+      },
+      "require": {
+        "types": "./dist/components/modal.d.cts",
+        "default": "./dist/modal.cjs"
+      }
+    },
+    "./modal/style.css": "./dist/styles/modal.css",
+    "./table": {
+      "import": {
+        "types": "./dist/components/table.d.ts",
+        "default": "./dist/table.js"
+      },
+      "require": {
+        "types": "./dist/components/table.d.cts",
+        "default": "./dist/table.cjs"
+      }
+    },
+    "./table/style.css": "./dist/styles/table.css",
+    "./query-table": {
+      "import": {
+        "types": "./dist/components/query-table.d.ts",
+        "default": "./dist/query-table.js"
+      },
+      "require": {
+        "types": "./dist/components/query-table.d.cts",
+        "default": "./dist/query-table.cjs"
+      }
+    },
+    "./query-table/style.css": "./dist/styles/query-table.css",
+    "./layout": {
+      "import": {
+        "types": "./dist/components/layout.d.ts",
+        "default": "./dist/layout.js"
+      },
+      "require": {
+        "types": "./dist/components/layout.d.cts",
+        "default": "./dist/layout.cjs"
+      }
+    },
+    "./layout/style.css": "./dist/styles/layout.css",
+    "./tags": {
+      "import": {
+        "types": "./dist/components/tags.d.ts",
+        "default": "./dist/tags.js"
+      },
+      "require": {
+        "types": "./dist/components/tags.d.cts",
+        "default": "./dist/tags.cjs"
+      }
+    },
+    "./tags/style.css": "./dist/styles/tags.css",
+    "./carousel": {
+      "import": {
+        "types": "./dist/components/carousel.d.ts",
+        "default": "./dist/carousel.js"
+      },
+      "require": {
+        "types": "./dist/components/carousel.d.cts",
+        "default": "./dist/carousel.cjs"
+      }
+    },
+    "./carousel/style.css": "./dist/styles/carousel.css",
+    "./scrollbar": {
+      "import": {
+        "types": "./dist/components/scrollbar.d.ts",
+        "default": "./dist/scrollbar.js"
+      },
+      "require": {
+        "types": "./dist/components/scrollbar.d.cts",
+        "default": "./dist/scrollbar.cjs"
+      }
+    },
+    "./scrollbar/style.css": "./dist/styles/scrollbar.css",
+    "./login": {
+      "import": {
+        "types": "./dist/components/login.d.ts",
+        "default": "./dist/login.js"
+      },
+      "require": {
+        "types": "./dist/components/login.d.cts",
+        "default": "./dist/login.cjs"
+      }
+    },
+    "./login/style.css": "./dist/styles/login.css",
+    "./verification-code": {
+      "import": {
+        "types": "./dist/components/verification-code.d.ts",
+        "default": "./dist/verification-code.js"
+      },
+      "require": {
+        "types": "./dist/components/verification-code.d.cts",
+        "default": "./dist/verification-code.cjs"
+      }
+    },
+    "./verification-code/style.css": "./dist/styles/verification-code.css",
+    "./select": {
+      "import": {
+        "types": "./dist/components/select.d.ts",
+        "default": "./dist/select.js"
+      },
+      "require": {
+        "types": "./dist/components/select.d.cts",
+        "default": "./dist/select.cjs"
+      }
+    },
+    "./select/style.css": "./dist/styles/select.css",
+    "./dropdown": {
+      "import": {
+        "types": "./dist/components/dropdown.d.ts",
+        "default": "./dist/dropdown.js"
+      },
+      "require": {
+        "types": "./dist/components/dropdown.d.cts",
+        "default": "./dist/dropdown.cjs"
+      }
+    },
+    "./dropdown/style.css": "./dist/styles/dropdown.css",
+    "./radio": {
+      "import": {
+        "types": "./dist/components/radio.d.ts",
+        "default": "./dist/radio.js"
+      },
+      "require": {
+        "types": "./dist/components/radio.d.cts",
+        "default": "./dist/radio.cjs"
+      }
+    },
+    "./radio/style.css": "./dist/styles/radio.css",
+    "./checkbox": {
+      "import": {
+        "types": "./dist/components/checkbox.d.ts",
+        "default": "./dist/checkbox.js"
+      },
+      "require": {
+        "types": "./dist/components/checkbox.d.cts",
+        "default": "./dist/checkbox.cjs"
+      }
+    },
+    "./checkbox/style.css": "./dist/styles/checkbox.css",
+    "./tree": {
+      "import": {
+        "types": "./dist/components/tree.d.ts",
+        "default": "./dist/tree.js"
+      },
+      "require": {
+        "types": "./dist/components/tree.d.cts",
+        "default": "./dist/tree.cjs"
+      }
+    },
+    "./tree/style.css": "./dist/styles/tree.css",
+    "./transfer": {
+      "import": {
+        "types": "./dist/components/transfer.d.ts",
+        "default": "./dist/transfer.js"
+      },
+      "require": {
+        "types": "./dist/components/transfer.d.cts",
+        "default": "./dist/transfer.cjs"
+      }
+    },
+    "./transfer/style.css": "./dist/styles/transfer.css",
+    "./alert": {
+      "import": {
+        "types": "./dist/components/alert.d.ts",
+        "default": "./dist/alert.js"
+      },
+      "require": {
+        "types": "./dist/components/alert.d.cts",
+        "default": "./dist/alert.cjs"
+      }
+    },
+    "./alert/style.css": "./dist/styles/alert.css",
+    "./switch": {
+      "import": {
+        "types": "./dist/components/switch.d.ts",
+        "default": "./dist/switch.js"
+      },
+      "require": {
+        "types": "./dist/components/switch.d.cts",
+        "default": "./dist/switch.cjs"
+      }
+    },
+    "./switch/style.css": "./dist/styles/switch.css"
+  },
+  "files": [
+    "dist",
+    "src/styles/theme.less",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "**/*.less"
+  ],
+  "license": "MIT",
+  "author": "aurorz",
+  "keywords": [
+    "vue",
+    "vue3",
+    "components",
+    "auro-ui"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json && node ../../scripts/finalize-types.mjs ui"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "vue": "^3.5.26"
+  }
+}

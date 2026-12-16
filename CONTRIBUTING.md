@@ -1,0 +1,33 @@
+# 参与贡献
+
+## 开发命令
+
+```sh
+pnpm install
+pnpm dev
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm test:coverage
+pnpm exec playwright install chromium
+pnpm test:e2e
+pnpm check
+```
+
+包 build 不发包、不询问版本。全量 `check` 覆盖格式、代码、样式、拼写、类型、覆盖率、库构建、浏览器交互与打包消费验证。
+
+## 提交
+
+使用 `pnpm commit` 进入 git-cz。也可手写 `fix(ui): 修复菜单定位`。支持 scope：ui、utils、site、docs、repo、release。
+
+首次提交也使用相同命令，先执行 `git add .`。提交入口会检查暂存内容，再启动向导，兼容尚无 HEAD 的新仓库。可使用 `pnpm commit --dry-run` 预览消息而不创建提交。
+
+pre-commit 使用 lint-staged 检查暂存文件；commit-msg 使用 Commitlint。CI 重新执行全量检查，不依赖本地 hook。对外能力变更需要通过 `pnpm changeset` 记录发布意图。
+
+## 组件测试页
+
+直接编辑 apps/site/src/App.vue，按需导入要测试的组件和对应样式。默认只放 Button 和 Dropdown，无自动示例加载、选择器或页面布局样式。pnpm dev 先构建包再启动页面；site 从 pnpm workspace 包入口加载产物，不配置源码别名，也不承载文档页面。修改库源码后运行 pnpm --filter @aurorz/ui build 更新产物；单元测试验证源码行为，浏览器测试检查当前 site 的包导入与交互。
+
+## 覆盖率
+
+当前门禁统计核心纯函数和 Button、Input、HeaderMenu、Menu、Modal、Carousel、Table、QueryTable 及其内部交互模块，目标：语句/函数/行 80%，分支 70%。其余组件已有独立交互用例，后续逐步纳入统计；不将未统计代码描述为已达到 80%。

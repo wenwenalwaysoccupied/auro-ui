@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node", "vite/client", "vitest/globals"],
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@aurorz/ui": ["packages/ui/src/index.ts"],
+      "@aurorz/ui/*": ["packages/ui/src/*"],
+      "@aurorz/utils": ["packages/utils/src/index.ts"],
+      "@aurorz/utils/*": ["packages/utils/src/*"]
+    }
+  },
+  "include": [
+    "packages/**/*.ts",
+    "apps/**/*.ts",
+    "apps/**/*.vue",
+    "tests/**/*.ts",
+    "*.ts",
+    "configs/**/*.ts"
+  ],
+  "exclude": ["**/dist", "node_modules"]
+}
