@@ -123,26 +123,21 @@ onMounted(() => {
   <!-- 原样显示 <b>Hello, Auro!</b>，不会解析为 HTML。 -->
   <p ref="target"></p>
 </template>`,
-  compressText: `import { compressText, uncompressText } from '@aurorz/utils/browser';
+  compress: `import { compress, uncompress } from '@aurorz/utils/browser';
 
-const text = 'Hello, Auro!';
-try {
-  const compressed = await compressText(text);
-  console.log(compressed); // gzip 格式的 Uint8Array
-  console.log(compressed.byteLength); // 压缩后的字节数
+const data = { name: 'Auro', items: [1, 2, 3] };
+const encoded = compress(data);
+console.log(encoded); // gzip 数据的 Base64 字符串
 
-  const restored = await uncompressText(new Uint8Array(compressed));
-  console.log(restored); // Hello, Auro!
-} catch (error) {
-  console.error('压缩或解压失败', error);
-}`,
-  uncompressText: `import { compressText, uncompressText } from '@aurorz/utils/browser';
+const restored = uncompress(encoded);
+console.log(restored); // { name: 'Auro', items: [1, 2, 3] }`,
+  uncompress: `import { compress, uncompress } from '@aurorz/utils/browser';
 
 try {
-  // 这里先生成 gzip 数据；实际使用时也可以传入已有的 gzip 字节。
-  const gzipBytes = new Uint8Array(await compressText('Hello, Auro!'));
-  const text = await uncompressText(gzipBytes);
-  console.log(text); // Hello, Auro!
+  const encoded = compress({ name: 'Auro' });
+  console.log(uncompress(encoded)); // { name: 'Auro' }
+  console.log(uncompress('{"name":"Auro"}')); // 兼容未压缩的 JSON
+  console.log(uncompress('')); // []
 } catch (error) {
   console.error('解压失败', error);
 }`,

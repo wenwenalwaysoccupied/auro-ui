@@ -8,8 +8,6 @@ import {
   downloadFile,
   addEvent,
   setInnerText,
-  compressText,
-  uncompressText,
 } from '@aurorz/utils/browser';
 import { useMouse, useWindowSize, usePolling } from '@aurorz/utils/vue';
 import type { UtilityEntry } from './catalog';
@@ -110,9 +108,6 @@ function download() {
     downloadFile(new Blob([text.value]), 'auro-demo.txt');
     return '已请求下载 auro-demo.txt';
   });
-}
-function decompress() {
-  void execute(async () => uncompressText(new Uint8Array(await compressText(text.value))));
 }
 function readFile(event: Event) {
   const file = (event.target as HTMLInputElement).files?.[0];
@@ -233,11 +228,6 @@ onUnmounted(() => {
             result = '监听已取消，再次点击不会累加';
           "
           >取消监听</Button
-        ></template
-      >
-      <template v-else-if="tool.name === 'uncompressText'"
-        ><Input v-model="text" label="原始文本" /><Button :loading="pending" @click="decompress"
-          >压缩后解压</Button
         ></template
       >
       <template v-else-if="tool.name === 'createEventBus'"

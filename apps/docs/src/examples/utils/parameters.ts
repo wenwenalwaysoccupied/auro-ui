@@ -205,8 +205,34 @@ export const parameterExamples: Record<string, ParameterExample> = {
     toArguments: (values) => [String(values.value)],
   },
   checkSys: noParameters,
-  compressText: {
-    fields: [field('value', '待压缩文本', 'textarea', 'Hello Auro')],
+  compress: {
+    fields: [
+      field(
+        'value',
+        '待压缩内容',
+        'textarea',
+        'Hello Auro',
+        '直接输入文字，或 JSON 对象、数组等，例如 {"name":"Auro"}、[1,2,3]。',
+      ),
+    ],
+    toArguments: (values) => {
+      const value = String(values.value);
+      try {
+        return [JSON.parse(value)];
+      } catch {
+        return [value];
+      }
+    },
+  },
+  uncompress: {
+    fields: [
+      field(
+        'value',
+        'Base64 或 JSON 字符串',
+        'textarea',
+        'H4sIAAAAAAAAA1PySM3JyVdwLC3KVwIADeHZygwAAAA=',
+      ),
+    ],
     toArguments: (values) => [String(values.value)],
   },
 };

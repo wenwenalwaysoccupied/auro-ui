@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import {
   createStorage,
   addEvent,
@@ -6,6 +7,8 @@ import {
   downloadFile,
   fileToBase64,
   checkSys,
+  compress,
+  uncompress,
 } from '../src/browser';
 afterEach(() => {
   localStorage.clear();
@@ -13,6 +16,38 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 describe('browser tools', () => {
+  it.each([
+    null,
+    false,
+    42,
+    '',
+    '中文与 emoji 🎉',
+    [1, '二', true],
+    { name: 'Auro', nested: { ok: true } },
+  ])('round trips JSON data through gzip Base64 (%#)', (data) => {
+    vi.stubGlobal('CompressionStream', undefined);
+    vi.stubGlobal('DecompressionStream', undefined);
+    const encoded = compress(data);
+    expect(typeof encoded).toBe('string');
+    expect(JSON.parse(gunzipSync(Buffer.from(encoded, 'base64')).toString('utf8'))).toEqual(data);
+    expect(uncompress(encoded)).toEqual(data);
+  });
+  it('accepts existing JSON, empty input and gzip Base64 from other implementations', () => {
+    const data = { title: '中文', items: [1, 2] };
+    expect(uncompress(JSON.stringify(data))).toEqual(data);
+    expect(uncompress('')).toEqual([]);
+    expect(uncompress(gzipSync(JSON.stringify(data)).toString('base64'))).toEqual(data);
+  });
+  it('handles large values without passing the bytes as function arguments', () => {
+    const data = Array.from({ length: 20000 }, (_, index) => ({ index, title: '条目 ' + index }));
+    expect(uncompress(compress(data))).toEqual(data);
+  });
+  it('throws for invalid compressed data', () => {
+    expect(() => uncompress('not valid base64!')).toThrow();
+    const corrupted = Buffer.from(compress({ title: '校验' }), 'base64');
+    corrupted[corrupted.length - 8] ^= 0xff;
+    expect(() => uncompress(corrupted.toString('base64'))).toThrow();
+  });
   it('stores typed values with TTL and clears only its namespace', () => {
     let now = 100;
     const storage = createStorage({ now: () => now });

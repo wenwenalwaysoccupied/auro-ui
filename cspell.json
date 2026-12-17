@@ -137,6 +137,9 @@
     "contenteditable",
     "maxlength",
     "nums",
-    "multiselectable"
+    "multiselectable",
+    "pako",
+    "ungzip",
+    "bfnrtu"
   ]
 }

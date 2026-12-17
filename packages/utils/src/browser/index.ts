@@ -1,3 +1,5 @@
+import pako from 'pako';
+
 function requireBrowser(): void {
   if (typeof window === 'undefined') throw new Error('This utility requires a browser environment');
 }
@@ -112,11 +114,50 @@ export function checkSys(): string {
           ? 'iOS'
           : 'Other';
 }
-export async function compressText(text: string): Promise<Uint8Array> {
-  const stream = new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+type Opaque<T, K extends string> = T & { __typename: K };
+export type Base64 = Opaque<string, 'base64'>;
+
+function isJSON(str: string | Base64) {
+  if (
+    /^[\],:{}\s]*$/.test(
+      str
+        .replace(/\\["\\/bfnrtu]/g, '@')
+        .replace(/"[^"\\\n\r]*"|true|false|null|-?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?/g, ']')
+        .replace(/(?:^|:|,)(?:\s*\[)+/g, ''),
+    )
+  ) {
+    return true;
+  } else {
+    return false;
+  }
 }
-export async function uncompressText(data: Uint8Array<ArrayBuffer>): Promise<string> {
-  const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
-  return new Response(stream).text();
+
+/**
+ * @param data 要压缩的数据
+ * @returns {base64Data} value
+ * @description 减少数据大小
+ */
+export function compress(data: unknown): string {
+  // 数据压缩
+  const compressedData = pako.gzip(JSON.stringify(data));
+  const base64Data = btoa(Array.from(compressedData, (byte) => String.fromCharCode(byte)).join(''));
+  return base64Data;
+}
+
+/**
+ * @description 解压
+ * @param {Base64 | string} base64Data 传递一个base64的字符串或者一个json格式
+ * @returns {any | Array<any> | Object} 返回解压的数据
+ */
+export function uncompress(base64Data: Base64 | string) {
+  if (!base64Data) return [];
+  // 为了兼容原来的格式
+  if (isJSON(base64Data)) return JSON.parse(base64Data);
+  const compressedData = new Uint8Array(
+    atob(base64Data)
+      .split('')
+      .map((char) => char.charCodeAt(0)),
+  );
+  const data = JSON.parse(pako.ungzip(compressedData, { to: 'string' }));
+  return data;
 }
