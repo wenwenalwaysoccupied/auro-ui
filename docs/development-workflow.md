@@ -40,6 +40,8 @@ git switch -c feat/badge
 
 若 origin 指向 Gitee，这里更新的是 Gitee；要以 GitHub 为开发主仓，则先用实际 GitHub remote 替换命令中的 origin。远程分叉时先检查双方提交，不要强制推送或直接合并无关历史。
 
+若希望 GitHub 自动拉取 Gitee，见 [同步工作流配置](gitee-sync.md)。启用后日常只需推送 Gitee；GitHub 合并的版本 PR 等独立提交，需要先合并回 Gitee，保证后续可以快进同步。
+
 如果当前有未完成修改，不要直接执行切分支、重置或清理命令；先明确改动归属，再选择继续当前分支或妥善保存。本文不要求覆盖工作区。
 
 ## 3. 修改内容与文档的对应关系

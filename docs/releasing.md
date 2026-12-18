@@ -6,6 +6,8 @@
 
 日常开发、文档同步、pnpm commit、GitHub / Gitee 双远程和 GitHub Release 前置设置，另见 [完整开发与提交流程](development-workflow.md)。本文中的 Gitee / 本地发包流程与 GitHub 自动发布应选择一种执行，避免同一版本重复操作。
 
+需要日常只推送 Gitee、由 GitHub 定时拉取时，按 [GitHub 自动拉取 Gitee](gitee-sync.md) 配置同步工作流。同步使用 GitHub Token，可触发现有 CI、Release 和文档部署；GitHub 合并的版本提交需及时合并回 Gitee。
+
 ## 1. 当前配置
 
 | 项目                 | 当前值                                                |
