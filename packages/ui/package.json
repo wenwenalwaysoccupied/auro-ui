@@ -324,7 +324,95 @@
         "default": "./dist/batch-input.cjs"
       }
     },
-    "./batch-input/style.css": "./dist/styles/batch-input.css"
+    "./batch-input/style.css": "./dist/styles/batch-input.css",
+    "./inline-edit": {
+      "import": {
+        "types": "./dist/components/inline-edit.d.ts",
+        "default": "./dist/inline-edit.js"
+      },
+      "require": {
+        "types": "./dist/components/inline-edit.d.cts",
+        "default": "./dist/inline-edit.cjs"
+      }
+    },
+    "./inline-edit/style.css": "./dist/styles/inline-edit.css",
+    "./copy-button": {
+      "import": {
+        "types": "./dist/components/copy-button.d.ts",
+        "default": "./dist/copy-button.js"
+      },
+      "require": {
+        "types": "./dist/components/copy-button.d.cts",
+        "default": "./dist/copy-button.cjs"
+      }
+    },
+    "./copy-button/style.css": "./dist/styles/copy-button.css",
+    "./textarea": {
+      "import": {
+        "types": "./dist/components/textarea.d.ts",
+        "default": "./dist/textarea.js"
+      },
+      "require": {
+        "types": "./dist/components/textarea.d.cts",
+        "default": "./dist/textarea.cjs"
+      }
+    },
+    "./textarea/style.css": "./dist/styles/textarea.css",
+    "./segmented": {
+      "import": {
+        "types": "./dist/components/segmented.d.ts",
+        "default": "./dist/segmented.js"
+      },
+      "require": {
+        "types": "./dist/components/segmented.d.cts",
+        "default": "./dist/segmented.cjs"
+      }
+    },
+    "./segmented/style.css": "./dist/styles/segmented.css",
+    "./pagination": {
+      "import": {
+        "types": "./dist/components/pagination.d.ts",
+        "default": "./dist/pagination.js"
+      },
+      "require": {
+        "types": "./dist/components/pagination.d.cts",
+        "default": "./dist/pagination.cjs"
+      }
+    },
+    "./pagination/style.css": "./dist/styles/pagination.css",
+    "./breadcrumb": {
+      "import": {
+        "types": "./dist/components/breadcrumb.d.ts",
+        "default": "./dist/breadcrumb.js"
+      },
+      "require": {
+        "types": "./dist/components/breadcrumb.d.cts",
+        "default": "./dist/breadcrumb.cjs"
+      }
+    },
+    "./breadcrumb/style.css": "./dist/styles/breadcrumb.css",
+    "./collapse": {
+      "import": {
+        "types": "./dist/components/collapse.d.ts",
+        "default": "./dist/collapse.js"
+      },
+      "require": {
+        "types": "./dist/components/collapse.d.cts",
+        "default": "./dist/collapse.cjs"
+      }
+    },
+    "./collapse/style.css": "./dist/styles/collapse.css",
+    "./creatable-select": {
+      "import": {
+        "types": "./dist/components/creatable-select.d.ts",
+        "default": "./dist/creatable-select.js"
+      },
+      "require": {
+        "types": "./dist/components/creatable-select.d.cts",
+        "default": "./dist/creatable-select.cjs"
+      }
+    },
+    "./creatable-select/style.css": "./dist/styles/creatable-select.css"
   },
   "files": [
     "dist",

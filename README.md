@@ -24,7 +24,7 @@ pnpm dev:site    # 开发者 site：http://localhost:5174
 | packages/utils         | @aurorz/utils | 纯函数、浏览器工具、Vue hooks；公开包       |
 | apps/docs              | @auro/docs    | 5173 文档演示：组件、API 与工具函数；私有   |
 | apps/site              | @auro/site    | 5174 开发者测试：直接编辑 src/App.vue；私有 |
-| apps/docs/src/examples | 文档示例      | 69 份独立组件示例、API 数据与工具函数演示   |
+| apps/docs/src/examples | 文档示例      | 独立组件示例、API 数据与工具函数演示        |
 
 ```ts
 import { Button, HeaderMenu } from '@aurorz/ui';
@@ -50,6 +50,14 @@ import { useMouse } from '@aurorz/utils/vue';
 | Transfer                 | 双向移动、两侧搜索、全选、禁用项             |
 | Alert                    | 信息、成功、警告、错误提示及关闭事件         |
 | Switch                   | 状态文字、禁用、异步加载                     |
+| InlineEdit               | 行内修改、校验、异步保存和失败重试           |
+| CreatableSelect          | 搜索、创建选项、异步重试和自动选中           |
+| Pagination               | 页码、总数、跳页和简洁模式                   |
+| Breadcrumb               | 页面层级导航、链接和自定义内容               |
+| Collapse                 | 多项展开、手风琴和内容保留                   |
+| Segmented                | 分段单选、图标、禁用项和键盘切换             |
+| Textarea                 | 多行输入、自动增高、字数统计和长度限制       |
+| CopyButton               | 复制文本、成功反馈和失败提示                 |
 | BatchInput               | 粘贴拆分、去重、格式校验、逐项编辑和数量限制 |
 
 原有 Button、Input、Icon、Space、Layout、HeaderMenu、Menu、Table、QueryTable、Tag、Carousel、Scrollbar、Modal、Login 和 VerificationCode 继续保留。新组件均支持根入口和组件子路径；Tree 与 Transfer 的独立样式会自动包含其依赖组件样式。

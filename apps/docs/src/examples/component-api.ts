@@ -107,6 +107,308 @@ const tableSlots = [
 ];
 
 export const componentApi = {
+  'creatable-select': {
+    props: [
+      prop(
+        'modelValue',
+        'SelectValue',
+        'undefined',
+        '已选值，单选使用字符串或数字，多选使用数组。使用 v-model 绑定。',
+      ),
+      prop('options', 'ChoiceOption[]', '[]', '已有选项，不修改传入数组。value 必须唯一。'),
+      prop(
+        'create',
+        'CreateOption',
+        '必填',
+        '接收新名称，返回新选项或 Promise。完成后自动加入当前列表并选中。',
+      ),
+      prop('label', 'string', "'请选择'", '控件标题，同时作为输入框和列表的可访问名称。'),
+      prop('placeholder', 'string', "'搜索或创建选项'", '尚未选择时的提示。'),
+      prop('multiple', 'boolean', 'false', '多选，选中后保持列表打开；再次选择已选项可取消。'),
+      prop(
+        'clearable',
+        'boolean',
+        'false',
+        '显示清空按钮。单选清空为 undefined，多选清空为空数组。',
+      ),
+      prop('disabled', 'boolean', 'false', '禁用选择与创建；关闭面板并中止当前创建请求。'),
+      prop('error', 'string', 'undefined', '外部错误提示，创建失败时优先显示创建错误。'),
+    ],
+    events: [
+      member('update:modelValue', '(value: SelectValue)', '选择、清空或创建完成后更新。'),
+      member('change', '(value: SelectValue)', '与绑定值一起更新；创建失败不更新。'),
+      member(
+        'created',
+        '(option: ChoiceOption)',
+        '创建成功且没有与现有选项重复时触发，可在这里把新选项保存到业务列表。',
+      ),
+      member(
+        'create-error',
+        '(error: unknown)',
+        '创建回调失败或返回无效选项时触发，输入内容保留以便重试。',
+      ),
+    ],
+    types: [
+      {
+        name: 'CreateOption',
+        fields: [
+          member(
+            '签名',
+            '(label: string, context: { signal: AbortSignal }) => ChoiceOption | Promise<ChoiceOption>',
+            'label 已去除首尾空格。可将 signal 传给 fetch，回调只负责创建并返回选项。',
+          ),
+        ],
+      },
+      {
+        name: 'ChoiceOption',
+        fields: [
+          member('value', 'string | number', '唯一值，数字必须为有限数值。'),
+          member('label', 'string', '非空显示名称。'),
+          member('disabled', 'boolean', '是否禁用，创建回调应返回可选择的选项。'),
+        ],
+      },
+    ],
+    notes: [
+      '搜索忽略首尾空格及大小写。名称与已有选项完全匹配时不显示创建入口，包含禁用选项。可继续选择已有项。',
+      '新选项保留在组件实例内；需要跨页面保存时由 create 调用业务接口，并通过 created 同步 options。刷新、卸载后内部列表不会保留。',
+      '创建中输入框只读，阻止重复创建、选择和清空。失败显示 Error.message，其他错误显示“创建失败，请重试”。',
+      '创建返回的 value 或名称与当前列表重复时复用已有项，不重复触发 created。已有重复项为禁用状态时显示错误。',
+      '方向键定位选项，Enter 选择定位项；没有定位项时，有新名称则创建，否则选择首个可用匹配项。中文输入法选词期间不执行选择或创建。Escape、Tab、点击外部可关闭列表。',
+      '关闭列表不会取消已发出的请求，成功后仍会更新选择。外部绑定值、multiple、create 变化，禁用或卸载会中止请求并忽略旧结果；不能撤回服务器已经完成的写入。',
+      '此版本支持本地选项搜索、单选、多选与名称创建。额外创建字段、最近使用、常用分组和远程搜索暂未提供。',
+    ],
+  },
+  pagination: {
+    props: [
+      prop('modelValue', 'number', '1', '当前页码，从 1 开始，使用 v-model 绑定。'),
+      prop('total', 'number', '0', '总条目数。取非负整数，非有限数值按 0 处理。'),
+      prop('pageSize', 'number', '10', '每页条数。取正整数，非有限数值按 10 处理。'),
+      prop('disabled', 'boolean', 'false', '禁用页码、前后翻页和跳页。'),
+      prop('simple', 'boolean', 'false', '只展示当前页、总页数和前后翻页按钮。'),
+      prop('showTotal', 'boolean', 'false', '显示总条目数。'),
+      prop('showJumper', 'boolean', 'false', '显示跳页输入框和确定按钮，Enter 也可确认。'),
+      prop('label', 'string', "'分页'", '分页导航的可访问名称，同页多个分页时可分别设置。'),
+    ],
+    events: [
+      member('update:modelValue', '(page: number)', '用户切换到不同页时触发。'),
+      member('change', '(result: PaginationChange)', '返回用户选择的页码和当前每页条数。'),
+    ],
+    types: [
+      {
+        name: 'PaginationChange',
+        fields: [
+          member('page', 'number', '选择的页码。'),
+          member('pageSize', 'number', '当前每页条数。'),
+        ],
+      },
+    ],
+    notes: [
+      '数据请求和列表切片由调用方处理。改变 total 或 pageSize 不触发 change。',
+      '容器宽度不超过 440px 时自动显示紧凑页数，跳页区域单独换行。',
+      '展示页码会限制在有效范围内；总数为 0 时显示第 1 页，前后翻页均禁用。外部传入的越界值不会自动写回，调用方可在数据变化时调整绑定值。',
+      '跳页只接受非负整数文本，超出总页数时跳到末页，输入 0 时跳到首页。非法输入不触发切换。所有数字参数限制在安全整数范围内。',
+    ],
+  },
+  breadcrumb: {
+    props: [
+      prop('items', 'BreadcrumbItem[]', '[]', '按层级排列的导航项，最后一项为当前页。'),
+      prop('label', 'string', "'面包屑导航'", '导航的可访问名称。'),
+    ],
+    events: [
+      member(
+        'select',
+        '(item: BreadcrumbItem, event: MouseEvent)',
+        '点击可用的上级项时触发。设置 href 时保留原生链接行为；需要自行跳转时不要设置 href。',
+      ),
+    ],
+    slots: [
+      member(
+        'item',
+        '{ item: BreadcrumbItem, current: boolean }',
+        '自定义文字或图标，不要在里面再嵌套链接或按钮。',
+      ),
+      member('separator', '—', '自定义分隔符，默认使用 SVG 图标。'),
+    ],
+    types: [
+      {
+        name: 'BreadcrumbItem',
+        fields: [
+          member('key', 'string', '唯一标识。'),
+          member('label', 'string', '显示文字。'),
+          member('href', 'string', '可选，上级页面链接。未设置时渲染按钮并触发 select。'),
+          member('disabled', 'boolean', '禁用上级项，默认 false。'),
+        ],
+      },
+    ],
+    notes: [
+      '当前页始终显示为文本并带 aria-current，不响应选择。禁用项显示为文本且不能点击。长文字会换行。',
+    ],
+  },
+  collapse: {
+    props: [
+      prop('modelValue', '(string | number)[]', '[]', '展开项的 key 数组，使用 v-model 绑定。'),
+      prop(
+        'items',
+        'CollapseItem[]',
+        '[]',
+        '面板列表，每项 key 必须唯一。字符串与数字 key 分开比较。',
+      ),
+      prop('accordion', 'boolean', 'false', '手风琴模式，最多展开一项；仍使用数组绑定。'),
+      prop('disabled', 'boolean', 'false', '禁用所有标题按钮，保留当前展开状态。'),
+    ],
+    events: [
+      member('update:modelValue', '(keys: CollapseKey[])', '用户展开或收起时更新。'),
+      member('change', '(keys: CollapseKey[])', '返回本次操作后的展开项。'),
+    ],
+    slots: [
+      member(
+        'title',
+        '{ item: CollapseItem, expanded: boolean }',
+        '自定义标题内容，请勿嵌套按钮或链接。',
+      ),
+      member(
+        'content',
+        '{ item: CollapseItem, expanded: boolean }',
+        '自定义面板内容，优先于 item.content。',
+      ),
+    ],
+    types: [
+      {
+        name: 'CollapseItem',
+        fields: [
+          member('key', 'CollapseKey = string | number', '面板唯一标识。'),
+          member('title', 'string', '面板标题。'),
+          member('content', 'string', '可选，面板文字内容。'),
+          member('disabled', 'boolean', '禁用当前项的展开和收起，默认 false。'),
+        ],
+      },
+    ],
+    notes: [
+      '按 Enter 或空格切换面板。上下方向键在可用标题间移动焦点，Home、End 聚焦首个或末个标题，不自动切换展开状态。',
+      '收起时使用 hidden 隐藏内容，面板始终挂载，输入状态会保留。面板内容通过 aria-labelledby 关联标题。',
+      '忽略重复或已移除的 key。手风琴模式只显示数组中首个有效 key，不会自动修改外部数组。禁用面板如果已展开则保持展开。',
+    ],
+  },
+  segmented: {
+    props: [
+      prop(
+        'modelValue',
+        'string | number',
+        'undefined',
+        '当前选中值，使用 v-model 绑定。未提供或未匹配任何选项时不选中。',
+      ),
+      prop(
+        'options',
+        '(string | number | SegmentedOption)[]',
+        '[]',
+        '选项列表。字符串、数字直接作为值和显示文字；对象可设置图标及禁用状态。值必须唯一，数字和同名字符串视为不同值。',
+      ),
+      prop('label', 'string', "'分段选择'", '整组控件的可访问名称，建议说明具体用途。'),
+      prop(
+        'name',
+        'string',
+        '自动生成',
+        '原生 radio 的 name，可用于 FormData。同一表单中的不同分段选择器应使用不同 name。',
+      ),
+      prop('disabled', 'boolean', 'false', '禁用整个选择器。'),
+      prop('block', 'boolean', 'false', '占满容器宽度，选项平分可用空间；内容过长时横向滚动。'),
+      prop('size', "'small' | 'middle' | 'large'", "'middle'", '控件尺寸。'),
+    ],
+    events: [
+      member('update:modelValue', '(value: string | number)', '用户选择不同的可用选项时更新。'),
+      member(
+        'change',
+        '(value: string | number)',
+        '与绑定值一起更新；重复点击当前项或外部修改值不触发。',
+      ),
+    ],
+    slots: [
+      member(
+        'option',
+        '{ option: SegmentedOption, selected: boolean }',
+        '自定义选项内容。请保留可读文字，避免在选项内放按钮或链接。',
+      ),
+    ],
+    types: [
+      {
+        name: 'SegmentedOption',
+        fields: [
+          member('value', 'string | number', '选项的唯一值。'),
+          member('label', 'string', '显示文字，同时作为原生单选框名称。'),
+          member('icon', 'string', '内置 Icon 图标名称，可选。'),
+          member('disabled', 'boolean', '是否禁用此项，默认 false。'),
+        ],
+      },
+    ],
+    notes: [
+      '使用原生单选框。Tab 进入当前选中的可用项，没有可用选中项时进入第一项。方向键循环切换并跳过禁用项，Home、End 选择第一项或最后一项。',
+      '未设置初始值时不会自动选中。当前值被移除或禁用时仍保留绑定值，不会代替业务自动选择其他项。',
+      '适合少量互斥选项，过多选项建议使用 Select。切换内容面板时，面板的展示逻辑由调用方处理。',
+    ],
+  },
+  textarea: {
+    props: [
+      prop('modelValue', 'string', "''", '输入内容，使用 v-model 绑定。'),
+      prop('label', 'string', 'undefined', '输入框标题；未设置时请提供 aria-label 或外部 label。'),
+      prop('placeholder', 'string', 'undefined', '内容为空时显示的提示。'),
+      prop('rows', 'number', '3', '默认显示行数，取正整数；无效数字按 3 处理。'),
+      prop(
+        'autosize',
+        'boolean | TextareaAutosize',
+        'false',
+        '按内容调整高度。true 时以 rows 为最小行数，不设最大行数；对象可设置 minRows 和 maxRows。开启后关闭手动拖动。',
+      ),
+      prop(
+        'maxlength',
+        'number',
+        'undefined',
+        '原生最大输入长度，取非负整数。负数或非有限数值不限制。外部传入的长文本保留原样。',
+      ),
+      prop('showCount', 'boolean', 'false', '显示当前长度，设置 maxlength 后同时显示上限。'),
+      prop('disabled', 'boolean', 'false', '禁用输入，不接受焦点。'),
+      prop('readonly', 'boolean', 'false', '只读，允许聚焦、选中和复制。'),
+      prop('error', 'string', 'undefined', '错误提示，同时标记输入框为无效。'),
+    ],
+    events: [
+      member(
+        'update:modelValue',
+        '(value: string)',
+        '用户输入时更新；中文输入法选词结束后更新一次。',
+      ),
+      member('input', '(value: string, event: Event)', '与绑定值一起更新，返回内容和原始事件。'),
+      member(
+        'change',
+        '(value: string)',
+        '原生 change 事件触发时返回内容，通常在修改后失焦时触发。',
+      ),
+      member('focus', '(event: FocusEvent)', '获得焦点时触发。'),
+      member('blur', '(event: FocusEvent)', '失去焦点时触发。'),
+    ],
+    methods: [
+      member('focus', '(options?: FocusOptions) => void', '聚焦输入框。'),
+      member('blur', '() => void', '移除焦点。'),
+      member('select', '() => void', '选中全部内容。'),
+      member(
+        'resize',
+        '() => void',
+        '开启 autosize 时重新计算高度，可在自定义字体加载完成后调用。',
+      ),
+    ],
+    types: [
+      {
+        name: 'TextareaAutosize',
+        fields: [
+          member('minRows', 'number', '最小行数，默认使用 rows，取正整数。'),
+          member('maxRows', 'number', '最大行数，默认不限制；小于 minRows 时按 minRows 处理。'),
+        ],
+      },
+    ],
+    notes: [
+      'maxlength 使用浏览器原生限制，不主动截断外部传入值，也不会在中文输入法选词期间截断内容。',
+      'name、required、autocomplete、aria-*、class、style 等原生属性传递到 textarea。',
+      '自动高度会响应内容、行数配置和容器宽度变化；高度基于组件的 border-box 样式计算。',
+    ],
+  },
   ...commonComponentApi,
   button: {
     props: [
@@ -658,6 +960,108 @@ export const componentApi = {
       member('content', '—', '自定义徽标内容；即使 value 为空或为 0 也显示，hidden 仍然生效。'),
     ],
     notes: ['超过上限时 title 和可访问名称保留完整数值。字符串（包括字符串“0”）按文字展示。'],
+  },
+  'inline-edit': {
+    props: [
+      prop('modelValue', 'string', "''", '已保存的内容，使用 v-model 绑定。编辑草稿不会立即写入。'),
+      prop('label', 'string', "'内容'", '字段名称，用于输入框和编辑、保存按钮的可访问名称。'),
+      prop('placeholder', 'string', "'点击填写'", '内容为空时显示的文字。'),
+      prop('disabled', 'boolean', 'false', '禁用编辑。切换为禁用时丢弃草稿并中止正在执行的保存。'),
+      prop(
+        'readonly',
+        'boolean',
+        'false',
+        '只展示文本。切换为只读时丢弃草稿并中止正在执行的保存。',
+      ),
+      prop('trim', 'boolean', 'true', '保存前去除首尾空格；设为 false 保留原始内容。'),
+      prop(
+        'validator',
+        'InlineEditValidator',
+        'undefined',
+        '同步检查待保存的值，返回 true 通过，返回字符串显示错误。',
+      ),
+      prop(
+        'save',
+        'InlineEditSave',
+        'undefined',
+        '保存函数，可返回 Promise。成功完成后才更新绑定值；抛出错误时保留草稿。未提供时直接在本地更新。',
+      ),
+    ],
+    events: [
+      member('update:modelValue', '(value: string)', '保存完成且值有变化时触发。'),
+      member('change', '(value: string, previous: string)', '保存成功后返回新值和保存前的值。'),
+      member('edit', '()', '开始编辑时触发。'),
+      member('cancel', '()', '点击取消或按 Escape 主动取消时触发，不包含外部值或状态变化。'),
+      member(
+        'error',
+        '(error: unknown)',
+        '校验函数或保存函数抛出错误时触发；校验返回错误字符串不触发。',
+      ),
+    ],
+    methods: [
+      member('edit', '() => Promise<void>', '开始编辑，聚焦并选中输入内容。禁用或只读时不执行。'),
+      member(
+        'save',
+        '() => Promise<void>',
+        '检查并保存当前草稿。保存期间或中文输入法选词期间不重复执行。',
+      ),
+      member('cancel', '() => void', '丢弃草稿并恢复展示。保存期间不能取消。'),
+    ],
+    types: [
+      {
+        name: 'InlineEditValidator',
+        fields: [
+          member(
+            '签名',
+            '(value: string) => true | string',
+            'value 已按 trim 规则处理。空字符串错误会显示默认提示。',
+          ),
+        ],
+      },
+      {
+        name: 'InlineEditSave',
+        fields: [
+          member(
+            '签名',
+            '(value: string, context: { signal: AbortSignal }) => void | Promise<void>',
+            '可以把 signal 传入 fetch。组件卸载、外部绑定值变化或切换禁用、只读时中止请求并忽略旧结果。',
+          ),
+        ],
+      },
+    ],
+    notes: [
+      '适用于名称、备注等单行文本。空内容是否允许由 validator 决定；不提供 validator 时允许保存空值。',
+      'Enter 保存、Escape 取消。点击其他位置保留草稿，避免误保存或丢失输入。中文输入法选词期间不处理保存和取消。',
+      '保存期间输入框只读，保存和取消按钮禁用。错误使用 Error.message；其他错误显示“保存失败，请重试”。',
+      '外部值变化时以外部值为准并结束编辑。AbortSignal 只能通知业务请求取消，无法撤回服务器已经完成的写入。',
+    ],
+  },
+  'copy-button': {
+    props: [
+      prop('text', 'string', "''", '要复制的完整文本，保留换行和空格。为空时按钮禁用。'),
+      prop('label', 'string', "'复制'", '按钮文字及可访问名称；图标按钮建议写明复制的具体内容。'),
+      prop('iconOnly', 'boolean', 'false', '只显示图标，仍保留 label 作为按钮名称。'),
+      prop('disabled', 'boolean', 'false', '禁用复制；已经发出的剪贴板请求不能撤回。'),
+      prop(
+        'feedbackDuration',
+        'number',
+        '2000',
+        '成功反馈持续时间，单位毫秒。负数按 0，无效数字按 2000 处理。失败提示保留到重试或 text、disabled 变化。',
+      ),
+    ],
+    events: [
+      member('copy', '(text: string)', '剪贴板写入成功后触发，返回本次复制的完整文本。'),
+      member(
+        'error',
+        '(error: unknown)',
+        '浏览器不支持剪贴板或拒绝写入时触发。页面显示“复制失败，请手动选择内容”。',
+      ),
+    ],
+    notes: [
+      '使用 Clipboard API，需要 HTTPS 或 localhost 安全环境，并受浏览器权限及嵌入页面的权限策略限制。失败时不会显示成功反馈。',
+      '复制期间阻止重复点击。text、disabled 变化或组件卸载后忽略旧请求反馈；已经开始的系统剪贴板写入不能取消。',
+      '服务端渲染时不访问剪贴板，只有用户点击后才调用浏览器 API。',
+    ],
   },
   'batch-input': {
     props: [

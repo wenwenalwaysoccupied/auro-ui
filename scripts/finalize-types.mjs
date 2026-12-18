@@ -27,6 +27,13 @@ if (process.argv[2] === 'ui') {
   writeFileSync('dist/styles/tokens.css', sections.get('tokens'));
   const dependencies = {
     'batch-input': ['icon'],
+    'inline-edit': ['icon'],
+    'copy-button': ['icon'],
+    segmented: ['icon'],
+    pagination: ['icon'],
+    breadcrumb: ['icon'],
+    collapse: ['icon'],
+    'creatable-select': ['icon'],
     modal: ['button'],
     tree: ['checkbox'],
     transfer: ['checkbox', 'button'],
@@ -59,6 +66,14 @@ if (process.argv[2] === 'ui') {
     'switch',
     'badge',
     'batch-input',
+    'inline-edit',
+    'copy-button',
+    'textarea',
+    'segmented',
+    'pagination',
+    'breadcrumb',
+    'collapse',
+    'creatable-select',
   ]) {
     const imports = ['tokens', ...(dependencies[name] ?? [])]
       .map((dep) => `@import './${dep}.css';`)

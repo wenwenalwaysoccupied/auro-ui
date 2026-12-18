@@ -140,6 +140,7 @@
     "multiselectable",
     "pako",
     "ungzip",
-    "bfnrtu"
+    "bfnrtu",
+    "activedescendant"
   ]
 }

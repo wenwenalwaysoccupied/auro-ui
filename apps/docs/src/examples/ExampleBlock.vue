@@ -20,6 +20,7 @@ const copy = async (value: string) => {
     copied.value = true;
     error.value = '';
   } catch {
+    copied.value = false;
     error.value = '复制失败，请展开源码后手动复制';
   }
 };
@@ -29,7 +30,7 @@ const copy = async (value: string) => {
     <div v-if="title" class="auro-example__heading">{{ title }}</div>
     <div class="auro-example__preview"><slot /></div>
     <div v-if="code" class="auro-example__tools">
-      <span role="status">{{ error || (copied ? '已复制' : 'Vue') }}</span>
+      <span role="status">{{ error || (copied ? '示例源码已复制' : 'Vue 示例') }}</span>
       <div>
         <button
           type="button"
@@ -38,7 +39,9 @@ const copy = async (value: string) => {
           @click="expanded = !expanded"
         >
           <Icon name="code" :size="14" />{{ expanded ? '收起源码' : '查看源码' }}</button
-        ><button type="button" @click="copy(code)"><Icon name="copy" :size="14" />复制</button>
+        ><button type="button" @click="copy(code)">
+          <Icon name="copy" :size="14" />复制示例源码
+        </button>
       </div>
     </div>
     <pre

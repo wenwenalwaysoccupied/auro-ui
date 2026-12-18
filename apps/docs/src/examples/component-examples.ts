@@ -28,6 +28,80 @@ function example(file: string, title: string, description: string): ComponentExa
   };
 }
 export const componentExamples = {
+  'creatable-select': [
+    example(
+      'CreatableSelectDemo',
+      '搜索与创建',
+      '输入名称搜索，点击创建即可添加并选中。此例仅保存在当前页面。',
+    ),
+    example(
+      'variants/CreatableSelectAsync',
+      '异步创建',
+      '模拟创建请求。输入“重复名称”可查看失败效果，修改后可重试。',
+    ),
+    example('variants/CreatableSelectMultiple', '多选', '选择和创建后继续添加，点击已选项可取消。'),
+  ],
+  pagination: [
+    example('PaginationDemo', '基础分页', '通过 v-model 绑定页码，默认每页 10 条。'),
+    example(
+      'variants/PaginationJumper',
+      '总数和跳页',
+      '设置每页条数，输入页码后按 Enter 或点击确定。',
+    ),
+    example('variants/PaginationSimple', '简洁模式', '只显示当前页、总页数和前后翻页按钮。'),
+  ],
+  breadcrumb: [
+    example('BreadcrumbDemo', '页面链接', '设置 href 返回上级页面，最后一项表示当前页。'),
+    example(
+      'variants/BreadcrumbSelect',
+      '监听选择',
+      '未设置 href 时，点击上级项触发 select，由调用方处理跳转。',
+    ),
+  ],
+  collapse: [
+    example('CollapseDemo', '多项展开', '通过 v-model 绑定展开项的 key 数组。'),
+    example('variants/CollapseAccordion', '手风琴模式', '同一时间只展开一项，禁用项不能切换。'),
+    example(
+      'variants/CollapseContent',
+      '自定义内容',
+      '通过 content 插槽放入表单，收起后保留输入内容。',
+    ),
+  ],
+  segmented: [
+    example('SegmentedDemo', '基础用法', '通过 v-model 绑定选中值，options 可以直接传字符串数组。'),
+    example('variants/SegmentedIcons', '带图标', '选项可以同时显示图标和文字。'),
+    example('variants/SegmentedDisabled', '禁用选项', '禁用的选项不能点击，键盘切换时也会跳过。'),
+    example('variants/SegmentedSizes', '尺寸', '支持 small、middle、large 三种尺寸。'),
+    example('variants/SegmentedBlock', '占满容器', '设置 block 后，选项平分可用宽度。'),
+  ],
+  textarea: [
+    example('TextareaDemo', '基础用法', '通过 v-model 绑定输入内容。'),
+    example(
+      'variants/TextareaAutosize',
+      '自动调整高度',
+      '高度随内容增加，超过 6 行后在输入框内滚动。',
+    ),
+    example('variants/TextareaCount', '字数统计', '显示当前长度，最多输入 200 个字符。'),
+    example('variants/TextareaStates', '禁用、只读和错误提示', '只读内容仍可选中和复制。'),
+  ],
+  'inline-edit': [
+    example('InlineEditDemo', '基础用法', '点击文字编辑，Enter 保存，Escape 取消。'),
+    example(
+      'variants/InlineEditValidation',
+      '输入校验',
+      '返回错误提示时保留输入，修改后可重新保存。',
+    ),
+    example(
+      'variants/InlineEditAsync',
+      '异步保存',
+      '模拟请求，完成后更新绑定值。输入“已有报表”可查看保存失败的效果。',
+    ),
+    example('variants/InlineEditStates', '禁用和只读', '禁用时保留编辑按钮，只读时仅显示文字。'),
+  ],
+  'copy-button': [
+    example('CopyButtonDemo', '复制文本', 'text 设置要复制的内容，label 设置按钮文字。'),
+    example('variants/CopyButtonCode', '复制多行文本', '把多行文本传给 text，复制后保留换行。'),
+  ],
   'batch-input': [
     example(
       'BatchInputDemo',

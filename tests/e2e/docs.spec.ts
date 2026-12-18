@@ -49,7 +49,7 @@ test('component documentation shows and copies the exact running Vue source', as
   );
   await example.getByRole('button', { name: '查看源码', exact: true }).click();
   await expect(example.locator('pre code')).toContainText("import { Button } from '@aurorz/ui'");
-  await example.getByRole('button', { name: '复制', exact: true }).click();
+  await example.getByRole('button', { name: '复制示例源码', exact: true }).click();
   expect(await page.evaluate(() => sessionStorage.getItem('copied-code'))).toBe(
     await example.locator('pre code').textContent(),
   );

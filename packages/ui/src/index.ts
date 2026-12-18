@@ -1,3 +1,30 @@
+import { CreatableSelect } from './components/creatable-select.js';
+export { CreatableSelect } from './components/creatable-select.js';
+export type { CreateOption } from './components/creatable-select.js';
+import { Pagination } from './components/pagination.js';
+export { Pagination } from './components/pagination.js';
+import { Breadcrumb } from './components/breadcrumb.js';
+export { Breadcrumb } from './components/breadcrumb.js';
+import { Collapse } from './components/collapse.js';
+export { Collapse } from './components/collapse.js';
+export type { PaginationChange } from './components/pagination.js';
+export type { BreadcrumbItem } from './components/breadcrumb.js';
+export type { CollapseItem, CollapseKey } from './components/collapse.js';
+import { Segmented } from './components/segmented.js';
+export { Segmented } from './components/segmented.js';
+export type { SegmentedOption, SegmentedSize } from './components/segmented.js';
+import { Textarea } from './components/textarea.js';
+export { Textarea } from './components/textarea.js';
+export type { TextareaAutosize, TextareaInstance } from './components/textarea.js';
+import { InlineEdit } from './components/inline-edit.js';
+export { InlineEdit } from './components/inline-edit.js';
+export type {
+  InlineEditInstance,
+  InlineEditValidator,
+  InlineEditSave,
+} from './components/inline-edit.js';
+import { CopyButton } from './components/copy-button.js';
+export { CopyButton } from './components/copy-button.js';
 import { BatchInput } from './components/batch-input.js';
 export { BatchInput } from './components/batch-input.js';
 export type {
@@ -74,6 +101,14 @@ export type { LoginValues } from './components/login.js';
 declare const __AURO_VERSION__: string;
 export const version = typeof __AURO_VERSION__ === 'undefined' ? 'development' : __AURO_VERSION__;
 const components = {
+  CreatableSelect,
+  Pagination,
+  Breadcrumb,
+  Collapse,
+  Segmented,
+  Textarea,
+  InlineEdit,
+  CopyButton,
   BatchInput,
   Select,
   Dropdown,
