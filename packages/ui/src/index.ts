@@ -1,3 +1,19 @@
+import { FileReceiver } from './components/file-receiver.js';
+export { FileReceiver } from './components/file-receiver.js';
+export type {
+  FileReceiverStatus,
+  FileReceiverItem,
+  FileRejection,
+  FileUpload,
+  FileReceiverInstance,
+} from './components/file-receiver.js';
+import { UndoAction } from './components/undo-action.js';
+export { UndoAction } from './components/undo-action.js';
+export type {
+  UndoActionRun,
+  UndoActionState,
+  UndoActionInstance,
+} from './components/undo-action.js';
 import { DateRangePicker } from './components/date-range-picker.js';
 export { DateRangePicker } from './components/date-range-picker.js';
 export type { DateRange, DateRangePreset } from './components/date-range-picker.js';
@@ -104,6 +120,8 @@ export type { LoginValues } from './components/login.js';
 declare const __AURO_VERSION__: string;
 export const version = typeof __AURO_VERSION__ === 'undefined' ? 'development' : __AURO_VERSION__;
 const components = {
+  FileReceiver,
+  UndoAction,
   DateRangePicker,
   CreatableSelect,
   Pagination,

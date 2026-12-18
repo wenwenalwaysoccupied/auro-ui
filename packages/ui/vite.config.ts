@@ -46,6 +46,8 @@ export default defineConfig({
             'collapse',
             'creatable-select',
             'date-range-picker',
+            'file-receiver',
+            'undo-action',
           ].map((name) => [name, resolve(import.meta.dirname, 'src/components', name + '.ts')]),
         ),
         ...Object.fromEntries(

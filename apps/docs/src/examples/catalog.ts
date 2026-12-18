@@ -1,5 +1,19 @@
 export const componentCatalog = [
   {
+    name: 'file-receiver',
+    title: 'FileReceiver',
+    chinese: '文件接收器',
+    group: '表单',
+    description: '选择、拖入或粘贴文件，统一处理上传、取消和重试。',
+  },
+  {
+    name: 'undo-action',
+    title: 'UndoAction',
+    chinese: '可撤销操作',
+    group: '反馈',
+    description: '给删除等操作留出撤销时间，倒计时结束后再执行。',
+  },
+  {
     name: 'date-range-picker',
     title: 'DateRangePicker',
     chinese: '日期范围选择器',

@@ -3333,3 +3333,263 @@
     gap: 8px;
   }
 }
+
+/* @component file-receiver */
+.au-file-receiver {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  color: var(--au-color-text);
+  font:
+    14px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+}
+
+.au-file-receiver__dropzone {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px dashed var(--au-color-border);
+  border-radius: 6px;
+  background: var(--au-color-surface);
+}
+
+.au-file-receiver__dropzone--active {
+  border-color: var(--au-color-primary);
+  background: var(--au-color-background);
+}
+
+.au-file-receiver__intro {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+}
+
+.au-file-receiver__intro strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.au-file-receiver__intro > span {
+  color: var(--au-color-muted);
+  font-size: 13px;
+}
+
+.au-file-receiver__input {
+  display: none;
+}
+
+.au-file-receiver__choose {
+  flex: none;
+  justify-self: start;
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid var(--au-color-border);
+  border-radius: 4px;
+  background: var(--au-color-surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.au-file-receiver__list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.au-file-receiver__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--au-color-border);
+}
+
+.au-file-receiver__details {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+}
+
+.au-file-receiver__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.au-file-receiver__status {
+  color: var(--au-color-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.au-file-receiver__status--error {
+  color: #b33c35;
+}
+
+.au-file-receiver__action,
+.au-file-receiver__remove {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 30px;
+  padding: 3px 5px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--au-color-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.au-file-receiver__action:hover,
+.au-file-receiver__remove:hover {
+  background: var(--au-color-background);
+  color: var(--au-color-primary);
+}
+
+.au-file-receiver__progress {
+  width: 100%;
+  height: 4px;
+  accent-color: var(--au-color-primary);
+}
+
+.au-file-receiver__rejections {
+  margin: 0;
+  padding: 0;
+  color: #b33c35;
+  font-size: 13px;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.au-file-receiver__rejections span {
+  font-weight: 500;
+}
+
+.au-file-receiver--disabled {
+  opacity: 0.5;
+}
+
+.au-file-receiver :where(button):disabled {
+  cursor: not-allowed;
+}
+
+.au-file-receiver :where(button, [tabindex]):focus-visible {
+  outline: 3px solid var(--au-color-focus);
+  outline-offset: 2px;
+}
+
+@media (width <= 480px) {
+  .au-file-receiver__dropzone {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .au-file-receiver__intro {
+    flex-basis: calc(100% - 40px);
+  }
+
+  .au-file-receiver__choose {
+    margin-left: 34px;
+  }
+}
+
+/* @component undo-action */
+.au-undo-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: var(--au-color-text);
+  font:
+    14px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+}
+
+.au-undo-action__trigger {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid var(--au-color-border);
+  border-radius: 4px;
+  background: var(--au-color-surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.au-undo-action__notice,
+.au-undo-action__failure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--au-color-border);
+  border-radius: 5px;
+  background: var(--au-color-background);
+  overflow-wrap: anywhere;
+}
+
+.au-undo-action__failure {
+  color: #b33c35;
+}
+
+.au-undo-action__countdown {
+  color: var(--au-color-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.au-undo-action__undo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--au-color-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.au-undo-action__status {
+  color: var(--au-color-muted);
+}
+
+.au-undo-action :where(button):disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.au-undo-action :where(button):focus-visible {
+  outline: 3px solid var(--au-color-focus);
+  outline-offset: 2px;
+}

@@ -107,6 +107,197 @@ const tableSlots = [
 ];
 
 export const componentApi = {
+  'file-receiver': {
+    props: [
+      prop('label', 'string', "'添加文件'", '接收区标题和可访问名称。'),
+      prop('accept', 'string', "''", '支持的文件类型，逗号分隔，例如 .pdf,image/*。默认不限类型。'),
+      prop('multiple', 'boolean', 'true', '是否接收多个文件；false 时列表最多保留一个。'),
+      prop(
+        'maxFiles',
+        'number',
+        '5',
+        '列表文件总数上限，包含完成、失败和取消的文件。正整数，其他值按 5 处理。',
+      ),
+      prop(
+        'maxSize',
+        'number',
+        '10485760',
+        '单个文件的大小上限，单位字节，包含边界。非正数或非有限值按 10 MB 处理。',
+      ),
+      prop(
+        'upload',
+        'FileUpload',
+        'undefined',
+        '上传回调。不传时只接收文件；传入后按回调结果更新状态。',
+      ),
+      prop(
+        'autoUpload',
+        'boolean',
+        'true',
+        '添加后自动上传；false 时显示“开始上传”按钮，也可调用 start()。',
+      ),
+      prop(
+        'concurrency',
+        'number',
+        '2',
+        '同时执行的上传数量，正整数；无效值按 2 处理。调小后已开始的请求继续，后续按新上限执行。',
+      ),
+      prop(
+        'disabled',
+        'boolean',
+        'false',
+        '禁用添加和文件操作，取消正在上传的请求。重新启用后失败和取消项需手动重试。',
+      ),
+    ],
+    events: [
+      member(
+        'change',
+        '(items: FileReceiverItem[])',
+        '文件增删或状态变化时返回完整列表快照；进度回调只更新显示，不逐次触发 change。',
+      ),
+      member(
+        'reject',
+        '(items: FileRejection[])',
+        '本次接收被拒绝的文件及原因；有效文件仍会加入列表。',
+      ),
+      member(
+        'success',
+        '(item: FileReceiverItem)',
+        '上传回调成功返回后触发，返回值保存在 result。',
+      ),
+      member(
+        'error',
+        '(reason: unknown, item: FileReceiverItem)',
+        '上传回调抛错或拒绝时触发；取消不视为失败。',
+      ),
+    ],
+    methods: [
+      member('addFiles', '(files: File[]) => void', '使用与选择、拖入、粘贴相同的校验添加文件。'),
+      member('start', '() => void', '开始上传当前等待中的文件。'),
+      member('clear', '() => void', '中止本组件的上传并清空列表和错误。不会删除服务端文件。'),
+    ],
+    types: [
+      {
+        name: 'FileUpload',
+        fields: [
+          member(
+            '签名',
+            '(file: File, context: { signal: AbortSignal; onProgress: (percent: number) => void }) => unknown | Promise<unknown>',
+            '由业务实现请求。取消时 signal 中止；上传进度为 0–100，成功返回前最多显示 99%。未调用 onProgress 时仅显示上传中。',
+          ),
+        ],
+      },
+      {
+        name: 'FileReceiverItem',
+        fields: [
+          member('id', 'string', '当前组件内的唯一标识。'),
+          member('file', 'File', '接收的原始文件。'),
+          member(
+            'status',
+            "'ready' | 'uploading' | 'success' | 'error' | 'canceled'",
+            '已添加或等待上传、上传中、完成、失败、已取消。',
+          ),
+          member('progress', 'number | undefined', '上传进度，成功时为 100。'),
+          member('error', 'string | undefined', '失败提示。'),
+          member('result', 'unknown', '上传回调成功返回的数据。'),
+        ],
+      },
+      {
+        name: 'FileRejection',
+        fields: [
+          member('file', 'File', '被拒绝的原始文件。'),
+          member(
+            'reason',
+            "'type' | 'size' | 'limit' | 'duplicate'",
+            '依次检查类型、大小、重复和数量。',
+          ),
+          member('message', 'string', '对应的中文原因。'),
+        ],
+      },
+      {
+        name: 'FileReceiverInstance',
+        fields: [member('方法', 'addFiles / start / clear', '通过组件 ref 调用，签名见方法表。')],
+      },
+    ],
+    notes: [
+      '粘贴仅在接收区或内部按钮获得焦点时生效，不监听整个页面。只接收文件，不解析文本、链接或目录。',
+      '同名、同大小、同 lastModified 的文件视为重复。单选模式不会替换已有文件，需先移除。',
+      'accept 只按扩展名和浏览器提供的 MIME 类型校验；服务端仍需检查文件内容。',
+      '取消、移除、替换 upload 或卸载都会中止对应请求，并忽略迟到的结果。回调需将 signal 传给请求；取消不会回滚服务端已完成的上传。',
+      '修改限制只影响之后添加的文件，不自动移除已有项。未配置 upload 时显示“已添加”，不会显示上传完成。',
+    ],
+  },
+  'undo-action': {
+    props: [
+      prop('action', 'UndoActionRun', '必填', '倒计时结束后执行的业务操作；可返回 Promise。'),
+      prop('label', 'string', "'删除'", '触发按钮文字。'),
+      prop(
+        'message',
+        'string',
+        "'即将执行，可在倒计时结束前撤销'",
+        '等待期间的说明。请描述尚未执行的操作。',
+      ),
+      prop(
+        'duration',
+        'number',
+        '5000',
+        '撤销等待时间，单位毫秒。范围 0–86400000，无效数值按 5000 处理；只在开始时读取。',
+      ),
+      prop(
+        'disabled',
+        'boolean',
+        'false',
+        '禁用操作；变为 true 时清除倒计时、中止进行中的回调并忽略迟到结果。',
+      ),
+    ],
+    events: [
+      member('start', '()', '进入撤销等待阶段时触发，此时尚未调用 action。'),
+      member('undo', '()', '倒计时结束前主动撤销时触发，action 不执行。'),
+      member('success', '(result: unknown)', 'action 成功返回后触发。'),
+      member('error', '(reason: unknown)', 'action 失败时触发，显示失败原因和重试按钮。'),
+      member(
+        'state-change',
+        '(state: UndoActionState)',
+        '公开状态变化；外部禁用或替换 action 会回到 idle。',
+      ),
+    ],
+    methods: [
+      member('start', '() => void', '开始倒计时；等待或执行期间重复调用无效。'),
+      member('undo', '() => void', '在截止前撤销；执行已经开始时无效。'),
+    ],
+    types: [
+      {
+        name: 'UndoActionRun',
+        fields: [
+          member(
+            '签名',
+            '(context: { signal: AbortSignal }) => unknown | Promise<unknown>',
+            '延迟执行的回调，使用 signal 处理中止。',
+          ),
+        ],
+      },
+      {
+        name: 'UndoActionState',
+        fields: [
+          member(
+            '可选值',
+            "'idle' | 'waiting' | 'running' | 'error' | 'success'",
+            '待操作、可撤销等待、正在执行、失败、完成。',
+          ),
+        ],
+      },
+      {
+        name: 'UndoActionInstance',
+        fields: [member('方法', 'start / undo', '通过组件 ref 调用。')],
+      },
+    ],
+    notes: [
+      '采用延迟执行：等待期间不调用 action。不要在 start 事件中提前发起删除请求；可在 success 后更新业务数据。',
+      '等待结束后不能撤销。失败后的“重试”直接执行 action，不再次倒计时；再次点击主按钮则重新开始倒计时。',
+      '替换 action、禁用或卸载会清理定时器并中止请求；中止不能保证撤回服务端已执行的操作，业务需正确使用 signal。',
+      '每个实例只管理一次操作，没有全局消息队列。组件卸载后不继续等待执行；如需跨路由保留，应挂载在持久容器中。',
+    ],
+  },
   'date-range-picker': {
     props: [
       prop(

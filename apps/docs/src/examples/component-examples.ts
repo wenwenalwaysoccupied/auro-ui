@@ -28,6 +28,41 @@ function example(file: string, title: string, description: string): ComponentExa
   };
 }
 export const componentExamples = {
+  'file-receiver': [
+    example(
+      'FileReceiverDemo',
+      '添加文件',
+      '支持选择、拖入和聚焦后粘贴。未设置 upload 时只保留文件，不发起请求。',
+    ),
+    example(
+      'variants/FileReceiverUpload',
+      '上传与重试',
+      '接入自己的上传接口。示例需要提供 POST /api/files，未配置接口时会显示失败，可重试或移除。',
+    ),
+    example(
+      'variants/FileReceiverLimits',
+      '限制类型和大小',
+      '仅接收图片，最多 3 个，每个不超过 2 MB。',
+    ),
+    example(
+      'variants/FileReceiverManual',
+      '手动上传',
+      '先添加文件，点击“开始上传”后再请求 POST /api/files。',
+    ),
+  ],
+  'undo-action': [
+    example(
+      'UndoActionDemo',
+      '移除与撤销',
+      '点击后等待 5 秒，期间可以撤销。示例仅移除页面内的附件。',
+    ),
+    example(
+      'variants/UndoActionRequest',
+      '异步操作',
+      '倒计时结束后请求 DELETE /api/files/example。未配置接口时显示失败；重试直接执行请求。',
+    ),
+    example('variants/UndoActionDisabled', '禁用', '禁用时无法开始操作。'),
+  ],
   'date-range-picker': [
     example(
       'DateRangePickerDemo',

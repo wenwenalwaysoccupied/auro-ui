@@ -423,7 +423,29 @@
         "default": "./dist/date-range-picker.cjs"
       }
     },
-    "./date-range-picker/style.css": "./dist/styles/date-range-picker.css"
+    "./date-range-picker/style.css": "./dist/styles/date-range-picker.css",
+    "./file-receiver": {
+      "import": {
+        "types": "./dist/components/file-receiver.d.ts",
+        "default": "./dist/file-receiver.js"
+      },
+      "require": {
+        "types": "./dist/components/file-receiver.d.cts",
+        "default": "./dist/file-receiver.cjs"
+      }
+    },
+    "./file-receiver/style.css": "./dist/styles/file-receiver.css",
+    "./undo-action": {
+      "import": {
+        "types": "./dist/components/undo-action.d.ts",
+        "default": "./dist/undo-action.js"
+      },
+      "require": {
+        "types": "./dist/components/undo-action.d.cts",
+        "default": "./dist/undo-action.cjs"
+      }
+    },
+    "./undo-action/style.css": "./dist/styles/undo-action.css"
   },
   "files": [
     "dist",

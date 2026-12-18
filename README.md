@@ -51,6 +51,8 @@ import { useMouse } from '@aurorz/utils/vue';
 | Alert                    | 信息、成功、警告、错误提示及关闭事件         |
 | Switch                   | 状态文字、禁用、异步加载                     |
 | InlineEdit               | 行内修改、校验、异步保存和失败重试           |
+| FileReceiver             | 选择、拖入、粘贴文件，上传、取消和重试       |
+| UndoAction               | 倒计时后执行操作，期间可撤销                 |
 | DateRangePicker          | 快捷日期范围、文字输入、起止日期预览和确认   |
 | CreatableSelect          | 搜索、创建选项、异步重试和自动选中           |
 | Pagination               | 页码、总数、跳页和简洁模式                   |

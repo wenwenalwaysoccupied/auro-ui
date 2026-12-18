@@ -45,10 +45,10 @@ ESM 与 CJS 均附带对应类型声明。运行本仓库的 pnpm dev 可启动�
 ## 组件
 
 - 基础与布局：Button、Input、Icon、CopyButton、Space、Layout、LayoutHeader、Scrollbar。
-- 表单：Select、Radio、RadioGroup、Checkbox、CheckboxGroup、Switch、Transfer、BatchInput、InlineEdit、Textarea、Segmented、CreatableSelect、DateRangePicker。
+- 表单：Select、Radio、RadioGroup、Checkbox、CheckboxGroup、Switch、Transfer、BatchInput、InlineEdit、Textarea、Segmented、CreatableSelect、DateRangePicker、FileReceiver。
 - 导航：HeaderMenu、Menu、Dropdown、Pagination、Breadcrumb。
 - 数据展示：Table、QueryTable、Tag、Carousel、Tree、Collapse。
-- 反馈与业务：Alert、Modal、Login、VerificationCode。
+- 反馈与业务：Alert、Modal、UndoAction、Login、VerificationCode。
 
 Select 支持单选、多选、搜索、清空和禁用选项；Tree 支持选中、展开、父子关联或独立勾选及搜索；Transfer 支持左右移动、两侧搜索、全选和禁用项。表单值由调用方通过 v-model 接收；Alert 的关闭事件由调用方控制可见性。
 

@@ -30,11 +30,11 @@ describe('documentation examples and developer site', () => {
   });
 
   it('restores all documented examples with the exact source displayed to consumers', () => {
-    expect(componentCatalog).toHaveLength(34);
+    expect(componentCatalog).toHaveLength(36);
     expect(Object.keys(componentExamples).sort()).toEqual(
       componentCatalog.map((item) => item.name).sort(),
     );
-    expect(Object.values(componentExamples).flat()).toHaveLength(105);
+    expect(Object.values(componentExamples).flat()).toHaveLength(112);
     for (const example of Object.values(componentExamples).flat()) {
       expect(example.component).toBeTruthy();
       expect(example.code).toBe(readFileSync(example.file, 'utf8'));
