@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { RouterLink, RouterView, useRoute } from 'vue-router';
-import { Icon } from '@aurorz/ui';
+import { Icon, version } from '@aurorz/ui';
 import { componentCatalog } from './examples/catalog';
 const route = useRoute();
 const mobileOpen = ref(false);
@@ -34,9 +34,20 @@ watch(
     <a class="auro-skip-link" href="#main-content">跳转到内容</a>
     <header class="auro-topbar">
       <RouterLink to="/" class="auro-brand" aria-label="Auro UI 首页">
-        <span class="auro-brand__mark" aria-hidden="true">a<span>u</span></span>
+        <svg
+          class="auro-brand__mark"
+          width="26"
+          height="26"
+          viewBox="0 0 26 26"
+          fill="none"
+          aria-hidden="true"
+        >
+          <rect width="26" height="26" rx="6" fill="currentColor" />
+          <path d="M7 18V12a6 6 0 0 1 12 0v6M7 14h12" stroke="white" stroke-width="2.2" />
+        </svg>
         <span>Auro <b>UI</b></span>
       </RouterLink>
+      <span class="auro-version">{{ version }}</span>
       <nav class="auro-topnav" aria-label="主导航">
         <RouterLink to="/">概览</RouterLink>
         <RouterLink to="/components/button" :class="{ 'auro-topnav__active': isComponents }"
@@ -92,6 +103,9 @@ watch(
       :class="{ 'auro-sidebar--open': mobileOpen }"
       aria-label="组件目录"
     >
+      <div class="auro-directory-heading">
+        <span>组件</span>
+      </div>
       <label class="auro-directory-search"
         ><Icon name="search" :size="17" /><input
           v-model="componentSearch"
@@ -108,7 +122,8 @@ watch(
             :key="item.name"
             :to="`/components/${item.name}`"
             :class="{ 'auro-sidebar__active': route.params.name === item.name }"
-            >{{ item.title }}<span>{{ item.chinese }}</span></RouterLink
+            ><span class="auro-sidebar__name">{{ item.title }}</span
+            ><span>{{ item.chinese }}</span></RouterLink
           >
         </div>
       </nav>

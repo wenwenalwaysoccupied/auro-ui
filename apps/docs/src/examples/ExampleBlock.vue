@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, useId, watch } from 'vue';
-import { Button, Icon } from '@aurorz/ui';
+import { Icon } from '@aurorz/ui';
 const props = defineProps<{ title?: string; code?: string }>();
 const codeId = useId();
 watch(
@@ -29,18 +29,16 @@ const copy = async (value: string) => {
     <div v-if="title" class="auro-example__heading">{{ title }}</div>
     <div class="auro-example__preview"><slot /></div>
     <div v-if="code" class="auro-example__tools">
-      <span role="status">{{ error || (copied ? '已复制' : '可交互示例') }}</span>
+      <span role="status">{{ error || (copied ? '已复制' : 'Vue') }}</span>
       <div>
-        <Button
-          size="small"
-          type="ghost"
+        <button
+          type="button"
           :aria-expanded="expanded"
           :aria-controls="codeId"
           @click="expanded = !expanded"
-          ><Icon name="code" :size="14" />{{ expanded ? '收起源码' : '查看源码' }}</Button
-        ><Button size="small" type="ghost" @click="copy(code)"
-          ><Icon name="copy" :size="14" />复制</Button
         >
+          <Icon name="code" :size="14" />{{ expanded ? '收起源码' : '查看源码' }}</button
+        ><button type="button" @click="copy(code)"><Icon name="copy" :size="14" />复制</button>
       </div>
     </div>
     <pre

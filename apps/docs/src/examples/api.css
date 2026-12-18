@@ -1,76 +1,168 @@
-.auro-doc-heading {
-  margin-bottom: 40px;
+.auro-document-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  align-items: start;
+  gap: 36px;
+  max-width: 1240px;
+  margin: 0 auto;
 }
 
-.auro-doc-heading :where(h1) {
-  margin: 0 0 24px;
-  font-size: 36px;
-  line-height: 1.4;
-  letter-spacing: -1px;
-  font-weight: 600;
+.auro-component-page {
+  min-width: 0;
+}
+
+.auro-doc-heading {
+  margin-bottom: 36px;
+}
+
+.auro-doc-breadcrumb {
+  margin: 0 0 18px;
+  color: #667085;
+  font-size: 14px;
+}
+
+.auro-doc-breadcrumb span {
+  margin: 0 9px;
+  color: #8a929e;
+}
+
+.auro-doc-heading h1 {
+  margin: 0 0 14px;
   color: #20242c;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.8px;
 }
 
 .auro-doc-heading :where(h1 > span) {
   margin-left: 14px;
   color: #667085;
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 400;
   letter-spacing: 0;
 }
 
-.auro-doc-heading :where(nav) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 28px;
-  border-bottom: 1px solid #eaecf0;
+.auro-doc-description {
+  margin: 0;
+  color: #596273;
+  font-size: 16px;
+  line-height: 1.8;
 }
 
-.auro-doc-heading :where(button) {
-  padding: 0 0 14px;
+.auro-doc-import {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 14px 18px;
+  border: 1px solid #e6e8eb;
+  border-radius: 6px;
+  background: #f7f8fa;
+}
+
+.auro-doc-import code {
+  overflow-x: auto;
+  color: #475467;
+  font:
+    14px/1.8 SFMono-Regular,
+    Consolas,
+    monospace;
+  white-space: nowrap;
+}
+
+.auro-doc-import > span {
+  flex-shrink: 0;
+  color: #667085;
+  font-size: 13px;
+}
+
+.auro-document-toc {
+  position: sticky;
+  top: 100px;
+  padding-left: 20px;
+  border-left: 1px solid #e6e8eb;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.auro-document-toc > p {
+  margin: 0 0 12px;
+  color: #344054;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.auro-document-toc button {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 0;
   border: 0;
   background: transparent;
   color: #596273;
-  font-size: 15px;
-  line-height: 1.5;
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
   cursor: pointer;
 }
 
-.auro-doc-heading :where(button:hover) {
+.auro-document-toc button:hover {
   color: #20242c;
+}
+
+.auro-document-toc .auro-document-toc__active {
+  color: var(--au-color-primary);
+  font-weight: 500;
 }
 
 .auro-doc-example,
+.auro-demo-section,
 .auro-api__section {
-  scroll-margin-top: 94px;
+  scroll-margin-top: 92px;
 }
 
-.auro-doc-example > :where(h2),
-.auro-api__section > :where(h2) {
-  margin: 0 0 24px;
-  padding: 0;
-  border: 0;
+.auro-doc-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.auro-doc-section-heading h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.auro-doc-section-heading > span {
+  color: #667085;
+  font-size: 14px;
+}
+
+.auro-api__section {
+  margin-top: 48px;
+}
+
+.auro-api__section > h2 {
+  margin: 0 0 20px;
   color: #20242c;
   font-size: 24px;
   font-weight: 600;
-  line-height: 1.5;
 }
 
-.auro-api__section {
-  margin-top: 52px;
-}
-
-.auro-api__section :where(h2 > span) {
+.auro-api__section h2 > span {
   margin-left: 8px;
-  color: #9299a4;
-  font-size: 17px;
+  color: #667085;
+  font-size: 16px;
   font-weight: 400;
 }
 
 .auro-api__scroll {
   overflow-x: auto;
-  border: 1px solid #e6e9ef;
-  border-radius: 8px;
+  border: 1px solid #e6e8eb;
+  border-radius: 6px;
 }
 
 .auro-api__table {
@@ -82,45 +174,42 @@
   font: 15px/1.85 var(--au-font);
 }
 
-.auro-api__table :where(th) {
-  padding: 13px 18px;
-  background: #f9fafb;
-  color: #344054;
-  font-size: 15px;
+.auro-api__table th {
+  padding: 12px 16px;
+  background: #f7f8fa;
+  color: #475467;
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
 }
 
-.auro-api__table :where(td) {
-  padding: 18px;
-  border-top: 1px solid #eaecf0;
+.auro-api__table td {
+  padding: 16px;
+  border-top: 1px solid #e6e8eb;
   vertical-align: top;
 }
 
-.auro-api__table :where(td:first-child) {
+.auro-api__table td:first-child {
   width: 16%;
   color: #20242c;
   white-space: nowrap;
 }
 
-.auro-api__table :where(td:nth-child(2)) {
+.auro-api__table td:nth-child(2) {
   width: 42%;
-  min-width: 220px;
-}
-
-.auro-api__table :where(td:nth-child(3)) {
-  width: 26%;
   min-width: 180px;
 }
 
-.auro-api__table :where(td:last-child) {
-  min-width: 90px;
+.auro-api__table td:nth-child(3) {
+  width: 26%;
+  min-width: 150px;
 }
 
-.auro-api__table :where(code) {
-  padding: 0;
-  background: transparent;
-  color: inherit;
+.auro-api__table td:last-child {
+  min-width: 75px;
+}
+
+.auro-api__table code {
   overflow-wrap: anywhere;
   font:
     14px/1.8 SFMono-Regular,
@@ -128,11 +217,11 @@
     monospace;
 }
 
-.auro-api__table--members :where(td:nth-child(2)) {
+.auro-api__table--members td:nth-child(2) {
   width: 33%;
 }
 
-.auro-api__table--members :where(td:nth-child(3)) {
+.auro-api__table--members td:nth-child(3) {
   width: auto;
 }
 
@@ -140,26 +229,83 @@
   margin-top: 24px;
 }
 
-.auro-api__type > :where(h3) {
-  margin: 0 0 16px;
+.auro-api__type > h3 {
+  margin: 0 0 12px;
   color: #344054;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 500;
 }
 
 .auro-api__notes {
-  padding-left: 20px;
+  padding-left: 18px;
   color: #596273;
   font-size: 15px;
   line-height: 1.9;
 }
 
-.auro-api__notes :where(li + li) {
-  margin-top: 12px;
+.auro-api__notes li + li {
+  margin-top: 8px;
+}
+
+.auro-document-pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid #e6e8eb;
+}
+
+.auro-document-pagination a {
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+}
+
+.auro-document-pagination a:last-child {
+  margin-left: auto;
+  text-align: right;
+}
+
+.auro-document-pagination small {
+  color: #667085;
+  font-size: 14px;
+}
+
+.auro-document-pagination a:hover span {
+  color: var(--au-color-primary);
+}
+
+@media (width <= 1100px) {
+  .auro-document-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auro-component-page {
+    grid-row: 2;
+  }
+
+  .auro-document-toc {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    padding: 0 0 12px;
+    border-left: 0;
+    border-bottom: 1px solid #e6e8eb;
+  }
+
+  .auro-document-toc > p {
+    display: none;
+  }
+
+  .auro-document-toc button {
+    width: auto;
+  }
 }
 
 @media (width <= 720px) {
-  .auro-doc-heading :where(h1) {
+  .auro-doc-heading h1 {
     font-size: 30px;
   }
 
@@ -167,12 +313,30 @@
     font-size: 22px;
   }
 
-  .auro-doc-heading :where(nav) {
-    gap: 22px;
+  .auro-doc-heading {
+    margin-bottom: 28px;
+  }
+
+  .auro-doc-import {
+    padding: 12px;
+  }
+
+  .auro-doc-import code {
+    font-size: 13px;
+  }
+
+  .auro-doc-import > span {
+    display: none;
+  }
+
+  .auro-document-toc {
+    top: 102px;
+    gap: 4px 20px;
   }
 
   .auro-doc-example,
+  .auro-demo-section,
   .auro-api__section {
-    scroll-margin-top: 130px;
+    scroll-margin-top: 122px;
   }
 }

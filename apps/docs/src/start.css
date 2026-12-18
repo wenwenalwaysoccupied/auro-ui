@@ -1,222 +1,162 @@
-.auro-start {
-  padding: 8px 0 16px;
+.auro-overview {
+  max-width: 880px;
+  margin: 0 auto;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
-.auro-start-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 40px;
-  padding: 10px 0 42px;
-  border-bottom: 1px solid #e4e7ec;
+.auro-overview-heading {
+  margin-bottom: 36px;
 }
 
-.auro-start-caption {
-  margin: 0 0 14px;
-  color: #717d8d;
-  font-size: 14px;
-  letter-spacing: 0.3px;
-}
-
-.auro-start-heading :where(h1) {
-  margin: 0 0 18px;
-  color: #1b2330;
-  font-size: 52px;
+.auro-overview-heading h1 {
+  margin: 0 0 12px;
+  color: #20242c;
+  font-size: 32px;
   font-weight: 600;
-  letter-spacing: -2.5px;
-  line-height: 1.15;
+  line-height: 1.4;
 }
 
-.auro-start-actions {
-  display: flex;
-  flex-shrink: 0;
-  gap: 12px;
-  padding-bottom: 2px;
-}
-
-.auro-gallery-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin: 32px 0 22px;
-}
-
-.auro-gallery-heading :where(h2) {
+.auro-overview-heading p {
   margin: 0;
-  font-size: 20px;
+  color: #596273;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.auro-setup-section {
+  margin-top: 36px;
+  scroll-margin-top: 90px;
+}
+
+.auro-setup-section h2 {
+  margin: 0 0 16px;
+  color: #20242c;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1.5;
+}
+
+.auro-setup-section h3 {
+  margin: 28px 0 12px;
   color: #344054;
+  font-size: 18px;
+  font-weight: 600;
 }
 
-.auro-gallery-heading :where(span) {
-  font-size: 14px;
-  color: #8a929e;
+.auro-setup-section p,
+.auro-setup-section li {
+  color: #475467;
+  font-size: 15px;
+  line-height: 1.9;
 }
 
-.auro-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+.auro-setup-section p {
+  margin: 14px 0;
 }
 
-.auro-gallery-card {
-  min-width: 0;
-  border: 1px solid #e4e7ec;
-  border-radius: 12px;
-  background: #fff;
+.auro-setup-section ul {
+  margin: 0;
+  padding-left: 22px;
 }
 
-.auro-gallery-preview {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: center;
-  gap: 22px;
-  min-width: 0;
-  height: 250px;
-  padding: 28px;
-  background: #f8fafb;
-  border-radius: 12px 12px 0 0;
+.auro-setup-section li + li {
+  margin-top: 10px;
 }
 
-.auro-gallery-preview--buttons {
-  align-items: center;
-  background: #f9f7f4;
+.auro-setup-section :where(p, li) > code {
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: #f3f4f6;
+  color: #344054;
+  overflow-wrap: anywhere;
+  font:
+    14px/1.8 SFMono-Regular,
+    Consolas,
+    monospace;
 }
 
-.auro-gallery-preview--tags {
-  align-items: center;
-  background: #f6f9f7;
-}
-
-.auro-gallery-preview--menu {
-  padding: 20px;
-  background: #f6f7fa;
-}
-
-.auro-gallery-preview--table {
-  padding: 20px;
-}
-
-.auro-gallery-preview--carousel {
-  padding: 0;
-  background: #edf3f0;
+.auro-setup-code {
+  margin: 16px 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f8f9fa;
   overflow: hidden;
 }
 
-.auro-gallery-preview--carousel :where(.au-carousel) {
-  border: 0;
-  border-radius: 0;
-}
-
-.auro-gallery-preview--carousel :where(.au-carousel__caption) {
-  padding: 24px 24px 18px;
-}
-
-.auro-gallery-preview--carousel :where(.au-carousel__caption h3) {
-  font-size: 24px;
-}
-
-.auro-gallery-preview--carousel :where(.au-carousel__caption p) {
-  font-size: 12px;
-  letter-spacing: 1px;
-  margin-top: 6px;
-}
-
-.auro-gallery-preview--carousel :where(.au-carousel__footer) {
-  min-height: 70px;
-}
-
-.auro-gallery-preview--table :where(.au-table) {
+.auro-setup-codebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #667085;
   font-size: 13px;
 }
 
-.auro-gallery-preview--table :where(.au-table td) {
-  padding: 10px 14px;
+.auro-setup-codebar button {
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #596273;
+  font: inherit;
+  cursor: pointer;
 }
 
-.auro-gallery-preview--table :where(.au-table th) {
-  padding: 10px 14px;
+.auro-setup-codebar button:hover {
+  background: #e9ecf0;
+  color: #20242c;
 }
 
-.auro-gallery-caption {
-  display: block;
-  padding: 22px 24px;
-  border-top: 1px solid #e4e7ec;
-  border-radius: 0 0 12px 12px;
-  transition: background 160ms;
-}
-
-.auro-gallery-caption:hover {
-  background: #fafbfc;
-}
-
-.auro-gallery-caption :where(h3) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px;
-  margin: 0 0 6px;
-  font-size: 17px;
-  color: #344054;
-  font-weight: 600;
-  line-height: 1.6;
-}
-
-.auro-gallery-caption :where(h3 > span) {
-  font-size: 14px;
-  font-weight: 400;
-  color: #8a929e;
-}
-
-.auro-gallery-caption :where(p) {
+.auro-setup-code pre {
   margin: 0;
-  color: #7b8492;
+  padding: 18px;
+  overflow-x: auto;
+  color: #344054;
+  font:
+    14px/1.85 SFMono-Regular,
+    Consolas,
+    monospace;
+  tab-size: 2;
+}
+
+.auro-overview-footer {
+  display: flex;
+  gap: 28px;
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 15px;
+}
+
+.auro-overview-footer a {
+  color: #a94424;
+}
+
+.auro-overview-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.auro-setup-error {
+  color: #b72e29;
   font-size: 14px;
-  line-height: 1.7;
 }
 
-@media (width <=1100px) {
-  .auro-start-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 24px;
+@media (width <= 720px) {
+  .auro-overview-heading h1 {
+    font-size: 28px;
   }
 
-  .auro-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (width <=720px) {
-  .auro-start-heading {
-    padding-bottom: 28px;
+  .auro-setup-section h2 {
+    font-size: 22px;
   }
 
-  .auro-start-heading :where(h1) {
-    font-size: 44px;
-  }
-
-  .auro-start-actions {
-    flex-wrap: wrap;
-  }
-
-  .auro-gallery {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .auro-gallery-preview {
-    height: 230px;
-  }
-
-  .auro-gallery-heading :where(span) {
+  .auro-setup-code pre {
+    padding: 14px;
     font-size: 13px;
-  }
-
-  .auro-gallery-preview--carousel :where(.au-carousel__footer) {
-    min-height: 50px;
   }
 }
