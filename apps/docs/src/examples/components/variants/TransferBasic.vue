@@ -14,5 +14,5 @@ const data: TransferItem[] = [
 </script>
 <template>
   <Transfer v-model="selected" :data="data" />
-  <p role="status">已选 key：{{ selected.join(', ') || '无' }}</p>
+  <p role="status">已选项编号：{{ selected.join(', ') || '无' }}</p>
 </template>

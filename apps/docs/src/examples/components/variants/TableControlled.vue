@@ -23,12 +23,12 @@ function select(row: TableRow) {
     v-model:sort="sort"
     :columns="columns"
     :data="rows"
-    caption="受控排序"
+    caption="下载量排序"
     @row-click="select"
   />
   <p role="status">
-    {{ sort ? sort.key + ' / ' + sort.direction : '未排序' }}；{{
-      selected ? '已选 ' + selected : '可点击数据行'
-    }}
+    {{
+      sort ? '下载量：' + (sort.direction === 'ascending' ? '从少到多' : '从多到少') : '未排序'
+    }}；{{ selected ? '已选 ' + selected : '可点击数据行' }}
   </p>
 </template>

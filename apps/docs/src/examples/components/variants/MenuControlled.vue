@@ -25,7 +25,7 @@ const items = [
     v-model="selected"
     v-model:expanded-keys="expanded"
     :items="items"
-    label="受控展开导航"
+    label="可展开导航"
     style="max-width: 260px"
   />
   <p role="status">展开项：{{ expanded.join(', ') || '无' }}；选中：{{ selected }}</p>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
+import { Icon } from '@aurorz/ui';
 import { componentCatalog } from '../examples/catalog';
 import { componentExamples } from '../examples/component-examples';
 import { componentApi, type ComponentApi } from '../examples/component-api';
@@ -61,19 +62,6 @@ onUnmounted(() => window.removeEventListener('scroll', updateActive));
           {{ item.title }}<span>{{ item.chinese }}</span>
         </h1>
         <p class="auro-doc-description">{{ item.description }}</p>
-        <div class="auro-doc-import">
-          <code
-            >import {
-            {{
-              item.title === 'RadioGroup'
-                ? 'Radio, RadioGroup'
-                : item.title === 'CheckboxGroup'
-                  ? 'Checkbox, CheckboxGroup'
-                  : item.title
-            }}
-            } from '@aurorz/ui';</code
-          ><span>Vue 3</span>
-        </div>
       </header>
 
       <section id="examples" class="auro-doc-example">
@@ -98,12 +86,28 @@ onUnmounted(() => window.removeEventListener('scroll', updateActive));
       </section>
       <ApiReference :api="api" />
       <nav class="auro-document-pagination" aria-label="相邻组件">
-        <RouterLink v-if="neighbors.previous" :to="`/components/${neighbors.previous.name}`"
-          ><small>上一组件</small><span>← {{ neighbors.previous.title }}</span></RouterLink
+        <RouterLink
+          v-if="neighbors.previous"
+          class="auro-document-pagination__previous"
+          :to="`/components/${neighbors.previous.name}`"
+          :aria-label="`上一组件：${neighbors.previous.title} ${neighbors.previous.chinese}`"
         >
-        <RouterLink v-if="neighbors.next" :to="`/components/${neighbors.next.name}`"
-          ><small>下一组件</small><span>{{ neighbors.next.title }} →</span></RouterLink
+          <Icon name="chevron-left" :size="16" />
+          <span>{{ neighbors.previous.title }}</span>
+          <span class="auro-document-pagination__translation">{{
+            neighbors.previous.chinese
+          }}</span>
+        </RouterLink>
+        <RouterLink
+          v-if="neighbors.next"
+          class="auro-document-pagination__next"
+          :to="`/components/${neighbors.next.name}`"
+          :aria-label="`下一组件：${neighbors.next.title} ${neighbors.next.chinese}`"
         >
+          <span>{{ neighbors.next.title }}</span>
+          <span class="auro-document-pagination__translation">{{ neighbors.next.chinese }}</span>
+          <Icon name="chevron-right" :size="16" />
+        </RouterLink>
       </nav>
     </article>
     <nav class="auro-document-toc" aria-label="本页内容">

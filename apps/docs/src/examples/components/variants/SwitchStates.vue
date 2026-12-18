@@ -28,5 +28,5 @@ onUnmounted(() => clearTimeout(timer));
       @update:model-value="save"
     /><Button :loading="loading" @click="save">模拟异步切换</Button></Space
   >
-  <p>加载状态禁止切换，完成后由调用方更新值。</p>
+  <p>点击切换后，等待保存完成；保存期间不能重复操作。</p>
 </template>

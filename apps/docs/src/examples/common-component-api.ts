@@ -79,7 +79,7 @@ export const commonComponentApi = {
       },
     ],
     notes: [
-      '点击、Enter、Space 或上下键打开；方向键、Home、End 移动，Escape 关闭并恢复焦点。点击外部或焦点移出时关闭；滚动时面板跟随触发器。',
+      '点击按钮，或在按钮上按 Enter、Space、上下方向键打开菜单。方向键、Home 和 End 移动焦点，Escape 关闭菜单并返回按钮。点击外部或焦点移出时关闭菜单。',
     ],
   },
   radio: {
@@ -113,7 +113,7 @@ export const commonComponentApi = {
       },
     ],
     notes: [
-      'RadioGroup 与 Radio 都从 @aurorz/ui 或 @aurorz/ui/radio 导出。使用原生 radio 语义，支持 Tab 和方向键切换，禁用项不响应。',
+      'RadioGroup 和 Radio 均可从 @aurorz/ui 或 @aurorz/ui/radio 导入。支持 Tab 移动焦点和方向键选择，禁用项不可操作。',
     ],
   },
   checkbox: {
@@ -151,14 +151,14 @@ export const commonComponentApi = {
       },
     ],
     notes: [
-      'CheckboxGroup 与 Checkbox 均可从 @aurorz/ui 或 @aurorz/ui/checkbox 导入。全选与半选由调用方根据数组推导。',
+      'CheckboxGroup 与 Checkbox 均可从 @aurorz/ui 或 @aurorz/ui/checkbox 导入。全选框的选中和半选状态需要根据已选项设置；半选状态使用 indeterminate 属性。',
     ],
   },
   switch: {
     props: [
       p('modelValue', 'boolean', 'false', '开关状态，使用 v-model 绑定。'),
       p('disabled', 'boolean', 'false', '禁止操作。'),
-      p('loading', 'boolean', 'false', '显示加载指示并阻止切换；异步逻辑由调用方处理。'),
+      p('loading', 'boolean', 'false', '显示加载状态，等待期间不能切换。保存完成后再更新开关值。'),
       p('label', 'string', "'开关'", '可访问名称，区分同页多个开关。'),
       p('checkedText', 'string', "''", '开启时的状态文字。'),
       p('uncheckedText', 'string', "''", '关闭时的状态文字。'),
@@ -180,9 +180,14 @@ export const commonComponentApi = {
         'expandedKeys',
         'ChoiceValue[]',
         'undefined',
-        '受控展开 key，使用 v-model:expanded-keys；不传时组件内部管理展开。',
+        '当前展开节点的 key。用 v-model:expanded-keys 同步展开状态；不传时由组件管理。',
       ),
-      p('defaultExpandedKeys', 'ChoiceValue[]', '[]', '非受控模式的初始展开节点，只读取初始值。'),
+      p(
+        'defaultExpandedKeys',
+        'ChoiceValue[]',
+        '[]',
+        '没有绑定 expandedKeys 时，设置初次展开的节点。',
+      ),
       p('checkable', 'boolean', 'false', '是否展示复选框，支持 Space 勾选。'),
       p(
         'checkStrictly',
@@ -194,7 +199,7 @@ export const commonComponentApi = {
         'filterable',
         'boolean',
         'false',
-        '显示搜索框，按文字忽略大小写过滤并保留祖先路径，搜索时自动展开匹配路径。',
+        '显示搜索框，按节点文字搜索，不区分大小写。搜索结果保留上级节点，并自动展开所在目录。',
       ),
       p('disabled', 'boolean', 'false', '禁用整棵树的选择、勾选和展开。'),
       p('label', 'string', "'树形列表'", '树的可访问名称及搜索输入名称。'),
@@ -267,7 +272,7 @@ export const commonComponentApi = {
         'type',
         "'info' | 'success' | 'warning' | 'error'",
         "'info'",
-        '语义类型与颜色。warning / error 使用 role=alert，其他使用 role=status。',
+        '提示的颜色和图标。警告和错误会让读屏软件及时读出内容。',
       ),
       p('title', 'string', "''", '提示标题，title 插槽优先。'),
       p('description', 'string', "''", '补充描述，默认插槽优先。'),
@@ -280,6 +285,6 @@ export const commonComponentApi = {
       m('default', '—', '自定义描述内容。'),
       m('action', '—', '右侧操作区，可放入按钮。'),
     ],
-    notes: ['关闭是受控行为，组件不自行隐藏；监听 close 后更新可见状态，可重新显示。'],
+    notes: ['点击关闭按钮会发送 close 事件。请在事件中修改 v-if 对应的变量，隐藏这条提示。'],
   },
 } satisfies Record<string, ComponentApi>;

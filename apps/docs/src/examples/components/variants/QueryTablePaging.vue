@@ -21,5 +21,5 @@ const rows = Array.from({ length: 8 }, (_, index) => ({
     :page-size="3"
     placeholder="搜索名称或负责人"
   />
-  <p role="status">当前绑定页码：{{ page }}；查询会回到第一页。</p>
+  <p role="status">当前页码：{{ page }}；查询会回到第一页。</p>
 </template>

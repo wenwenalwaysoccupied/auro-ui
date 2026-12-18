@@ -76,7 +76,7 @@ const tableTypes: ApiType[] = [
       member('title', 'string', '列标题。'),
       member('width', 'string', '列宽，支持 160px、20% 等 CSS 长度。'),
       member('align', "'left' | 'center' | 'right'", '单元格与标题对齐方式。'),
-      member('sortable', 'boolean = false', '显示排序按钮，按升序 → 降序 → 取消排序循环。'),
+      member('sortable', 'boolean = false', '显示排序按钮，点击后依次切换升序、降序和原始顺序。'),
       member(
         'compare',
         '(left: TableRow, right: TableRow) => number',
@@ -110,7 +110,7 @@ export const componentApi = {
   ...commonComponentApi,
   button: {
     props: [
-      prop('block', 'boolean', 'false', '将按钮宽度撑满父容器。'),
+      prop('block', 'boolean', 'false', '按钮宽度占满所在容器。'),
       prop('danger', 'boolean', 'false', '标记危险操作，可与不同 type 组合使用。'),
       prop(
         'disabled',
@@ -230,17 +230,12 @@ export const componentApi = {
       member('select', '() => void', '选中当前输入文本。'),
     ],
     notes: [
-      'id、name、autocomplete、maxlength、aria-label 等原生属性透传到 input。外部 aria-describedby 会与错误提示合并。实例类型为 InputInstance。',
+      'id、name、autocomplete、maxlength 和 aria-label 等属性会传给内部 input 元素。传入的 aria-describedby 会与错误提示的标识合并。通过 ref 获取的实例类型为 InputInstance。',
     ],
   },
   icon: {
     props: [
-      prop(
-        'name',
-        'string',
-        "'plus'",
-        '内置图标名：arrow、check、close、search、plus、copy、moon、sun、grid、code。未知名称回退为 plus。',
-      ),
+      prop('name', 'string', "'plus'", '图标名称，可在上方列表中搜索并复制。未知名称显示加号。'),
       prop(
         'size',
         'number | string',
@@ -251,10 +246,13 @@ export const componentApi = {
         'label',
         'string',
         'undefined',
-        '图标的可访问名称。不传时图标作为装饰隐藏；传入时使用 role=img。',
+        '给读屏软件读取的图标名称。不传时读屏软件会跳过这个图标。',
       ),
     ],
-    notes: ['图标使用 currentColor，跟随父元素文字颜色。可通过 style 或 class 自定义颜色。'],
+    notes: [
+      '图标默认跟随文字颜色，也可以通过 style 或 class 修改。',
+      '可以从 @aurorz/ui 或 @aurorz/ui/icon 导入 iconNames 获取全部名称，IconName 提供名称类型。',
+    ],
   },
   space: {
     props: [
@@ -311,7 +309,7 @@ export const componentApi = {
     ],
     types: [menuType],
     notes: [
-      '导航溢出时显示滚动按钮。浮层跟随页面、祖先和横向滚动，触发项离开可见区域后关闭。靠近边缘时自动向上或向左避让。',
+      '菜单超出宽度时显示滚动按钮。下拉菜单随页面和所在容器滚动；对应菜单项移出可见区域后，下拉菜单关闭。靠近屏幕边缘时会调整展开方向。',
       '顶部使用左右方向键、Home、End 移动；上下键打开子菜单。子菜单使用上下键移动，右键进入层级、左键返回，Escape 关闭并恢复焦点。',
     ],
   },
@@ -322,9 +320,14 @@ export const componentApi = {
         'expandedKeys',
         'string[]',
         'undefined',
-        '受控展开项，使用 v-model:expandedKeys。传入后只有父级更新该值才改变展开状态。',
+        '当前展开的菜单项。使用 v-model:expandedKeys 同步展开和收起状态。',
       ),
-      prop('defaultExpandedKeys', 'string[]', '[]', '非受控模式的初始展开项，仅初始化时读取。'),
+      prop(
+        'defaultExpandedKeys',
+        'string[]',
+        '[]',
+        '没有绑定 expandedKeys 时，设置初次打开的菜单项。',
+      ),
       prop('label', 'string', "'侧边导航'", 'nav 的可访问名称。'),
     ],
     events: [
@@ -344,7 +347,7 @@ export const componentApi = {
     ],
     types: [menuType],
     notes: [
-      '非受控模式自动展开当前选中项的祖先。上下键、Home、End 在可见条目中移动并跳过禁用项；右键展开或进入子项，左键收起或回到父项。',
+      '未绑定 expandedKeys 时，组件会自动展开选中项的上级菜单。上下方向键、Home 和 End 移动焦点并跳过禁用项；右方向键展开或进入子项，左方向键收起或返回上级。',
     ],
   },
   modal: {
@@ -406,7 +409,7 @@ export const componentApi = {
         'sort',
         'TableSort | null',
         'undefined',
-        '受控排序，使用 v-model:sort；null 代表原始顺序。未传时由组件内部维护。',
+        '使用 v-model:sort 读取或修改排序；设为 null 恢复原始顺序。不传时由表格管理。',
       ),
       prop(
         'manualSort',
@@ -450,7 +453,7 @@ export const componentApi = {
         'page',
         'number',
         'undefined',
-        '可选受控页码，使用 v-model:page，从 1 开始；未传时内部维护。',
+        '当前页码，从 1 开始。可用 v-model:page 读取或修改，不传时由表格管理。',
       ),
       prop(
         'remote',
@@ -484,7 +487,7 @@ export const componentApi = {
       },
     ],
     notes: [
-      '本地数据处理顺序为过滤 → 全量排序 → 分页。远程模式不发起网络请求；由应用更新 data、total 与 loading。',
+      '本地数据先筛选，再排序，最后分页。远程模式需要自行请求数据，再更新 data、total 和 loading。',
     ],
   },
   tags: {
@@ -493,11 +496,11 @@ export const componentApi = {
         'tone',
         "'neutral' | 'success' | 'warning' | 'danger'",
         "'neutral'",
-        '语义颜色，分别用于普通、成功、警告和错误状态。',
+        '标签颜色，分别对应普通、成功、警告和错误状态。',
       ),
       prop('closable', 'boolean', 'false', '显示关闭按钮。关闭只发出事件，组件不会自动隐藏。'),
     ],
-    events: [member('close', '()', '点击关闭按钮触发，调用方可通过 v-if 移除标签。')],
+    events: [member('close', '()', '点击关闭按钮时触发。监听此事件后，通过 v-if 隐藏标签。')],
     slots: [member('default', '—', '标签文字或内容。')],
     notes: ['Tags 是 Tag 的兼容别名，行为与属性完全一致。'],
   },
@@ -509,7 +512,12 @@ export const componentApi = {
         '[]',
         '轮播数据，结构见 CarouselItem。少于两张时不启动计时器。',
       ),
-      prop('modelValue', 'number', 'undefined', '可选受控索引，从 0 开始；未传时内部维护。'),
+      prop(
+        'modelValue',
+        'number',
+        'undefined',
+        '当前图片的位置，从 0 开始。可用 v-model 修改，不传时由轮播管理。',
+      ),
       prop('autoplay', 'boolean', 'false', '开启自动切换，并显示暂停 / 继续按钮。'),
       prop('interval', 'number', '4000', '自动切换间隔，单位 ms，最小 100；非有限数回退为 4000。'),
       prop('label', 'string', "'内容轮播'", '轮播区域的可访问名称。'),
@@ -603,7 +611,7 @@ export const componentApi = {
       member('footer', '—', '提交按钮后的附加内容，例如注册链接。'),
     ],
     notes: [
-      '仅处理必填校验和凭据收集，不调用登录接口、不存储 token。由业务端监听 submit 并设置 loading / error。',
+      '组件检查账号和密码是否为空，然后通过 submit 传出填写内容。登录请求需要自行发送，并通过 loading 和 error 显示等待和错误。',
     ],
   },
   'verification-code': {
@@ -626,7 +634,7 @@ export const componentApi = {
         '去除输入两端空格后与当前数字比较；尚未生成时返回 false。',
       ),
     ],
-    notes: ['这是客户端交互演示组件，数字可直接在页面读取。生产环境的身份验证应由服务端完成。'],
+    notes: ['此验证码仅供页面演示，不能用于真实登录验证。正式项目需要由服务器生成并校验验证码。'],
   },
   badge: {
     props: [

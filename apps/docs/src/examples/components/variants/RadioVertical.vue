@@ -21,5 +21,5 @@ const options = [
     direction="vertical"
     label="选择版本"
   />
-  <p role="status">当前值：{{ value }}（number）</p>
+  <p role="status">当前选择：{{ options.find((option) => option.value === value)?.label }}</p>
 </template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Carousel } from '@aurorz/ui';
+import { RadioGroup, Carousel, Checkbox } from '@aurorz/ui';
 const landscapeSlides = [
   {
     key: 'coast',
@@ -58,19 +58,21 @@ const current = ref(0);
 const effect = ref<'slide' | 'fade'>('slide');
 const autoplay = ref(false);
 const loop = ref(true);
+const options = [
+  { value: 'slide', label: '滑动' },
+  { value: 'fade', label: '淡入淡出' },
+];
 import '@aurorz/ui/style.css';
 </script>
 <template>
   <div class="auro-carousel-demo">
     <div class="auro-carousel-demo__settings">
-      <label
-        >切换效果<select v-model="effect" aria-label="切换效果">
-          <option value="slide">滑动</option>
-          <option value="fade">淡入淡出</option>
-        </select></label
-      >
-      <label><input v-model="autoplay" type="checkbox" />自动播放</label>
-      <label><input v-model="loop" type="checkbox" />循环切换</label>
+      <div class="auro-carousel-demo__effect">
+        <span>切换效果</span>
+        <RadioGroup v-model="effect" :options="options" label="切换效果" />
+      </div>
+      <Checkbox v-model="autoplay">自动播放</Checkbox>
+      <Checkbox v-model="loop">循环切换</Checkbox>
     </div>
     <Carousel
       v-model="current"
@@ -81,9 +83,6 @@ import '@aurorz/ui/style.css';
       height="clamp(240px, 30vw, 400px)"
       label="风景轮播示例"
     />
-    <p class="auro-demo-note" role="status">
-      当前：{{ landscapeSlides[current].title }} · 可点击指示点、使用左右方向键或在触屏上滑动。
-    </p>
   </div>
 </template>
 
@@ -92,38 +91,16 @@ import '@aurorz/ui/style.css';
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 12px 24px;
   margin-bottom: 24px;
   color: #475467;
   font-size: 15px;
 }
 
-.auro-carousel-demo__settings :where(label) {
+.auro-carousel-demo__effect {
   display: flex;
   align-items: center;
-  gap: 9px;
-  cursor: pointer;
-}
-
-.auro-carousel-demo__settings :where(select) {
-  padding: 7px 30px 7px 10px;
-  border: 1px solid #d0d5dd;
-  border-radius: 6px;
-  background-color: #fff;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-
-.auro-carousel-demo__settings :where(input) {
-  width: 16px;
-  height: 16px;
-  margin: 0;
-  accent-color: var(--au-color-primary);
-}
-
-.auro-carousel-demo__settings :where(input, select):focus-visible {
-  outline: 3px solid var(--au-color-focus);
-  outline-offset: 3px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 </style>

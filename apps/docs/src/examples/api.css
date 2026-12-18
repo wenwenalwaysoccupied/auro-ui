@@ -50,34 +50,6 @@
   line-height: 1.8;
 }
 
-.auro-doc-import {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 22px;
-  padding: 14px 18px;
-  border: 1px solid #e6e8eb;
-  border-radius: 6px;
-  background: #f7f8fa;
-}
-
-.auro-doc-import code {
-  overflow-x: auto;
-  color: #475467;
-  font:
-    14px/1.8 SFMono-Regular,
-    Consolas,
-    monospace;
-  white-space: nowrap;
-}
-
-.auro-doc-import > span {
-  flex-shrink: 0;
-  color: #667085;
-  font-size: 13px;
-}
-
 .auro-document-toc {
   position: sticky;
   top: 100px;
@@ -250,30 +222,61 @@
 .auro-document-pagination {
   display: flex;
   justify-content: space-between;
-  gap: 24px;
-  margin-top: 48px;
-  padding-top: 24px;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 20px;
   border-top: 1px solid #e6e8eb;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
 .auro-document-pagination a {
-  display: grid;
-  gap: 6px;
-  font-size: 15px;
-}
-
-.auro-document-pagination a:last-child {
-  margin-left: auto;
-  text-align: right;
-}
-
-.auro-document-pagination small {
-  color: #667085;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 40px;
+  max-width: calc(50% - 8px);
+  padding: 8px 12px;
+  border: 1px solid #e2e5e9;
+  border-radius: 5px;
+  background: #fff;
+  color: #344054;
   font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
-.auro-document-pagination a:hover span {
-  color: var(--au-color-primary);
+.auro-document-pagination .auro-document-pagination__next {
+  margin-left: auto;
+}
+
+.auro-document-pagination .auro-document-pagination__translation {
+  color: #667085;
+  font-weight: 400;
+}
+
+.auro-document-pagination a > .au-icon {
+  flex-shrink: 0;
+  color: #667085;
+}
+
+.auro-document-pagination a:hover {
+  border-color: #c5cbd3;
+  background: #f8f9fa;
+  color: #20242c;
+}
+
+@media (width <= 480px) {
+  .auro-document-pagination a {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .auro-document-pagination .auro-document-pagination__translation {
+    display: none;
+  }
 }
 
 @media (width <= 1100px) {
@@ -315,18 +318,6 @@
 
   .auro-doc-heading {
     margin-bottom: 28px;
-  }
-
-  .auro-doc-import {
-    padding: 12px;
-  }
-
-  .auro-doc-import code {
-    font-size: 13px;
-  }
-
-  .auro-doc-import > span {
-    display: none;
   }
 
   .auro-document-toc {

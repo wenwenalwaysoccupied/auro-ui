@@ -7,11 +7,11 @@ const saved = ref(false);
 import '@aurorz/ui/style.css';
 </script>
 <template>
-  <Button @click="visible = true">打开对话框 ↗</Button
+  <Button @click="visible = true">打开对话框</Button
   ><span v-if="saved" class="auro-demo-note" role="status"> 已保存：{{ name }}</span
   ><Modal
     v-model="visible"
-    title="创建一个新的开始"
+    title="新建工作空间"
     @confirm="
       saved = true;
       visible = false;

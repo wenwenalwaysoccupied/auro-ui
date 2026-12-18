@@ -29,30 +29,34 @@ function example(file: string, title: string, description: string): ComponentExa
 }
 export const componentExamples = {
   select: [
-    example('variants/SelectBasic', '基础选择与清空', '支持保留字符串或数字值，选择后自动关闭。'),
-    example('variants/SelectMultiple', '搜索与多选', '搜索过滤选项，多选时保留面板，支持清空。'),
+    example('variants/SelectBasic', '基础选择与清空', '选择后关闭列表，点击清空按钮可取消选择。'),
+    example('variants/SelectMultiple', '搜索与多选', '输入关键词查找选项；多选时列表保持打开。'),
     example(
       'variants/SelectStates',
       '禁用、错误与空状态',
-      '展示整体禁用、单项禁用、错误提示和空列表。',
+      '可以禁用整个选择器或某个选项，也可以显示错误和空列表提示。',
     ),
   ],
   dropdown: [
-    example('variants/DropdownBasic', '操作菜单', '选择操作后关闭菜单，支持禁用、危险项和分隔线。'),
+    example(
+      'variants/DropdownBasic',
+      '操作菜单',
+      '点击菜单项执行操作，随后关闭菜单；删除等操作可用红色强调。',
+    ),
     example(
       'variants/DropdownCustom',
       '自定义内容',
-      '自定义触发内容与菜单项；支持方向键、Home、End 和 Escape。',
+      '可以替换按钮和菜单文字，也可以用键盘选择或关闭菜单。',
     ),
     example(
       'variants/DropdownDisabled',
       '禁用与空菜单',
-      '禁用触发器不会打开菜单，空列表显示提示。',
+      '按钮禁用时不能打开菜单；没有选项时显示提示。',
     ),
   ],
   radio: [
     example('variants/RadioBasic', '基础单选组', '同组只能选择一项，禁用选项不可选。'),
-    example('variants/RadioVertical', '垂直与整体禁用', '支持垂直排列、数值选项和整组禁用。'),
+    example('variants/RadioVertical', '垂直与整体禁用', '选项可以纵向排列，也可以一起禁用。'),
     example(
       'variants/RadioStandalone',
       '独立单选框',
@@ -60,37 +64,37 @@ export const componentExamples = {
     ),
   ],
   checkbox: [
-    example('variants/CheckboxBasic', '基础多选组', '使用数组双向绑定选中值。'),
+    example('variants/CheckboxBasic', '基础多选组', '用 v-model 保存已选项，再次点击可取消选择。'),
     example(
       'variants/CheckboxAll',
       '全选与半选',
-      '使用 Checkbox 的 indeterminate 展示部分选中状态。',
+      '使用 indeterminate 显示半选状态，表示只选中了部分选项。',
     ),
     example(
       'variants/CheckboxLimits',
       '选择上限与独立使用',
-      '最多两项，保留取消操作；Checkbox 可单独绑定布尔值。',
+      '最多选择两项，选中后仍可取消；单个复选框也可以独立使用。',
     ),
   ],
   switch: [
     example(
       'variants/SwitchBasic',
       '状态与文字',
-      '通过 v-model 控制开关，可自定义开启和关闭文字。',
+      '用 v-model 保存开关状态，可设置开启和关闭时的文字。',
     ),
-    example(
-      'variants/SwitchStates',
-      '禁用与异步状态',
-      'loading 阻止重复切换，异步完成后更新状态。',
-    ),
+    example('variants/SwitchStates', '禁用与异步状态', '保存期间显示加载状态，完成后再切换开关。'),
   ],
   tree: [
-    example('variants/TreeBasic', '展开与选择', '选择节点、展开分支，禁用分支不可操作。'),
-    example('variants/TreeCheck', '父子关联勾选', '勾选父节点影响可用子节点，父级显示全选或半选。'),
+    example('variants/TreeBasic', '展开与选择', '点击名称选中节点，点击展开按钮查看下级内容。'),
+    example(
+      'variants/TreeCheck',
+      '父子关联勾选',
+      '父节点与子节点联动勾选；部分子节点选中时，父节点显示半选状态。',
+    ),
     example(
       'variants/TreeSearch',
-      '搜索、受控展开与独立勾选',
-      '搜索保留匹配节点的祖先；独立勾选不关联父子。',
+      '搜索与展开设置',
+      '搜索结果会保留上级目录；开启独立勾选后，各节点互不影响。',
     ),
   ],
   transfer: [
@@ -98,7 +102,7 @@ export const componentExamples = {
     example(
       'variants/TransferSearch',
       '搜索、全选与移动事件',
-      '筛选后全选当前结果，监听移动方向和本次移动 key。',
+      '可以搜索后全选，也可以查看刚刚移动了哪些选项。',
     ),
     example('variants/TransferDisabled', '禁用状态', '整体禁用及左右列表中的禁用项。'),
   ],
@@ -106,9 +110,9 @@ export const componentExamples = {
     example(
       'variants/AlertTypes',
       '四种提示类型',
-      '信息、成功、警告和错误；警告与错误使用 alert 语义。',
+      '根据信息、成功、警告或错误选择对应的颜色和图标。',
     ),
-    example('variants/AlertClose', '可关闭提示', '监听 close 由父级控制显示，可重新显示。'),
+    example('variants/AlertClose', '可关闭提示', '点击关闭按钮隐藏提示，也可以重新打开。'),
     example(
       'variants/AlertCustom',
       '无图标与自定义操作',
@@ -122,18 +126,10 @@ export const componentExamples = {
       '通过 type 选择主要、默认、虚线、链接、文字和幽灵按钮。',
     ),
     example('variants/ButtonSizes', '按钮尺寸', '支持 small、middle、large 三种尺寸。'),
-    example('variants/ButtonDisabled', '禁用状态', 'disabled 会阻止用户操作，不触发 click 事件。'),
-    example(
-      'variants/ButtonLoading',
-      '加载状态',
-      'loading 显示进度指示并防止重复提交。点击保存体验完整过程。',
-    ),
-    example(
-      'variants/ButtonIcons',
-      '图标按钮',
-      '通过 icon 插槽添加图标；纯图标按钮提供可访问名称。',
-    ),
-    example('ButtonsDemo', '点击事件', '监听 click 并更新页面状态。'),
+    example('variants/ButtonDisabled', '禁用状态', '禁用后不能点击，也不会执行点击操作。'),
+    example('variants/ButtonLoading', '加载状态', '点击保存后显示加载状态，完成前不能重复提交。'),
+    example('variants/ButtonIcons', '图标按钮', '按钮可以同时显示图标和文字，也可以只显示图标。'),
+    example('ButtonsDemo', '点击事件', '点击按钮后，下方显示点击次数。'),
     example(
       'variants/ButtonAppearance',
       '危险与幽灵按钮',
@@ -142,7 +138,7 @@ export const componentExamples = {
     example(
       'variants/ButtonShapes',
       '形状与整行宽度',
-      'shape 控制圆形或胶囊外观，block 撑满父容器。',
+      '通过 shape 设置按钮形状，通过 block 使按钮占满容器宽度。',
     ),
     example('variants/ButtonLinks', '链接按钮', 'href 和 target 控制跳转；禁用和加载时阻止跳转。'),
   ],
@@ -154,20 +150,14 @@ export const componentExamples = {
       '分别展示不可编辑、只读数据和校验错误。',
     ),
     example('variants/InputSlots', '前缀与后缀', '通过 prefix、suffix 插槽展示图标和文本。'),
-    example('variants/InputTypes', '密码与邮箱', '使用原生输入类型和自动填充属性。'),
+    example('variants/InputTypes', '密码与邮箱', '可以输入密码或邮箱，也可以让浏览器自动填充。'),
     example(
       'variants/InputMethods',
       '事件与实例方法',
       '监听焦点和清空事件，调用 focus、select 方法。',
     ),
   ],
-  icon: [
-    example(
-      'IconDemo',
-      '图标与常见用法',
-      '全部内置图标、尺寸、颜色与图标按钮；点击图标复制独立用法。',
-    ),
-  ],
+  icon: [example('IconDemo', '图标与常见用法', '搜索图标，点击复制代码；支持调整大小和颜色。')],
   space: [
     example('SpaceDemo', '水平间距', '设置 gap 统一相邻元素之间的距离。'),
     example('variants/SpaceVertical', '垂直排列', '设置 direction 和 align 控制方向与对齐。'),
@@ -207,7 +197,7 @@ export const componentExamples = {
     example('MenuDemo', '嵌套导航', '当前选中项与嵌套菜单展示。'),
     example(
       'variants/MenuControlled',
-      '受控展开',
+      '手动展开与收起',
       '通过 v-model:expanded-keys 控制展开，可一键展开或收起。',
     ),
     example(
@@ -217,7 +207,7 @@ export const componentExamples = {
     ),
   ],
   table: [
-    example('TableDemo', '基础表格与排序', '通过 columns 定义列，sortable 列支持三态排序。'),
+    example('TableDemo', '基础表格与排序', '点击列标题依次切换升序、降序和原始顺序。'),
     example('variants/TableCells', '自定义单元格', '用 cell-* 插槽展示状态标签和操作按钮。'),
     example(
       'variants/TableStates',
@@ -226,7 +216,7 @@ export const componentExamples = {
     ),
     example(
       'variants/TableControlled',
-      '受控排序与行点击',
+      '设置排序与选择行',
       '通过 v-model:sort 管理排序，并监听 row-click。',
     ),
   ],
@@ -240,19 +230,15 @@ export const componentExamples = {
     example(
       'variants/QueryTableRemote',
       '远程分页模式',
-      '完整的本地模拟请求，演示 change 参数、loading、total 与分页。',
+      '切换页码时模拟请求数据，并显示加载状态。',
     ),
   ],
   tags: [
-    example('variants/TagTones', '语义颜色', '默认、成功、警告和危险四种状态。'),
+    example('variants/TagTones', '状态颜色', '默认、成功、警告和危险四种状态。'),
     example('TagsDemo', '可关闭标签', '监听 close 更新列表，支持重新添加。'),
   ],
   carousel: [
-    example(
-      'CarouselDemo',
-      '图片轮播与切换设置',
-      '完整图片示例，支持手动切换、触屏滑动和键盘操作。',
-    ),
+    example('CarouselDemo', '图片轮播与切换设置', '点击按钮、滑动图片或按左右方向键切换。'),
     example(
       'variants/CarouselFade',
       '淡入效果与边界',
@@ -261,11 +247,11 @@ export const componentExamples = {
     example(
       'variants/CarouselCustom',
       '自定义内容与自动播放',
-      '通过默认插槽渲染内容，并使用外部按钮控制当前页和自动播放。',
+      '轮播中可以放入自定义内容，外部按钮也可以切换页面和控制播放。',
     ),
   ],
   scrollbar: [
-    example('ScrollbarDemo', '固定最大高度', '设置像素高度，超出内容使用原生滚动。'),
+    example('ScrollbarDemo', '固定最大高度', '设置最大高度，超出部分可以滚动查看。'),
     example(
       'variants/ScrollbarAdaptive',
       '跟随视口的高度',
@@ -273,7 +259,7 @@ export const componentExamples = {
     ),
   ],
   modal: [
-    example('ModalDemo', '基础弹窗与表单', '通过 v-model 管理显示，确认后由调用方关闭。'),
+    example('ModalDemo', '基础弹窗与表单', '用 v-model 打开或关闭弹窗，点击确认后保存表单。'),
     example('variants/ModalAsync', '异步确认', '显示提交状态并阻止重复确认，完成后关闭弹窗。'),
     example(
       'variants/ModalCustom',
@@ -282,11 +268,15 @@ export const componentExamples = {
     ),
   ],
   login: [
-    example('LoginDemo', '表单校验与提交', '收集账号密码并执行必填校验，submit 交给调用方处理。'),
+    example(
+      'LoginDemo',
+      '表单校验与提交',
+      '检查账号和密码是否已填写，再通过 submit 提交登录信息。',
+    ),
     example(
       'variants/LoginStatus',
       '加载、错误与自定义内容',
-      '本地模拟提交，展示 loading、error 和 footer 插槽。',
+      '模拟登录等待和失败提示，并在底部添加其他入口。',
     ),
   ],
   'verification-code': [
@@ -305,12 +295,12 @@ export const componentExamples = {
     example(
       'BadgeDemo',
       '计数、小红点与显示控制',
-      '调整未读数量，切换小红点或隐藏徽标；超过 max 显示上限加号，默认隐藏零值。',
+      '调整未读数量或切换小红点模式。超过上限显示 max+，数量为 0 时默认隐藏。',
     ),
     example(
       'variants/BadgeAppearance',
       '独立展示、颜色与偏移',
-      '支持状态颜色、自定义背景色、角标位置偏移和 content 插槽。',
+      '可以单独显示徽标，也可以修改颜色、位置和文字。',
     ),
   ],
 } as const;
