@@ -1,3 +1,6 @@
+import { DateRangePicker } from './components/date-range-picker.js';
+export { DateRangePicker } from './components/date-range-picker.js';
+export type { DateRange, DateRangePreset } from './components/date-range-picker.js';
 import { CreatableSelect } from './components/creatable-select.js';
 export { CreatableSelect } from './components/creatable-select.js';
 export type { CreateOption } from './components/creatable-select.js';
@@ -101,6 +104,7 @@ export type { LoginValues } from './components/login.js';
 declare const __AURO_VERSION__: string;
 export const version = typeof __AURO_VERSION__ === 'undefined' ? 'development' : __AURO_VERSION__;
 const components = {
+  DateRangePicker,
   CreatableSelect,
   Pagination,
   Breadcrumb,

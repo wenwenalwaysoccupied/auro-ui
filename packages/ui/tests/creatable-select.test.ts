@@ -280,3 +280,45 @@ describe('CreatableSelect', () => {
     expect(component.emitted('created')).toBeUndefined();
   });
 });
+
+describe('CreatableSelect name length', () => {
+  it('defaults to 50, blocks overlong creation and allows correction', async () => {
+    const create = vi.fn((label: string) => ({ value: label, label }));
+    const { component, input, list, value } = controlled({ create });
+    expect(input.attributes('maxlength')).toBe('50');
+    await open(input);
+    await input.setValue('a'.repeat(51));
+    await input.trigger('keydown', { key: 'Enter' });
+    await flushPromises();
+    expect(create).not.toHaveBeenCalled();
+    expect(component.get('[role="alert"]').text()).toBe('名称最多 50 个字符');
+    expect(list().some((item) => item.textContent?.startsWith('创建'))).toBe(false);
+    await input.setValue('a'.repeat(50));
+    await input.trigger('keydown', { key: 'Enter' });
+    await flushPromises();
+    expect(value.value).toBe('a'.repeat(50));
+    expect(component.find('[role="alert"]').exists()).toBe(false);
+  });
+
+  it('normalizes limits, rejects overlong callback names and preserves existing long options', async () => {
+    const long = '超长名称'.repeat(20);
+    const { component, input, list, setProps, value } = controlled({
+      maxlength: 5,
+      create: () => ({ value: 'new', label: long }),
+    });
+    await open(input);
+    await input.setValue('新建');
+    await input.trigger('keydown', { key: 'Enter' });
+    await flushPromises();
+    expect(component.get('[role="alert"]').text()).toBe('名称最多 5 个字符');
+    expect(component.emitted('created')).toBeUndefined();
+    await setProps({ options: [{ value: 'old', label: long }], maxlength: NaN });
+    expect(input.attributes('maxlength')).toBe('50');
+    await input.setValue('');
+    await click(list()[0]);
+    expect(value.value).toBe('old');
+    expect(input.element.value).toBe(long);
+    await setProps({ maxlength: 0 });
+    expect(input.attributes('maxlength')).toBe('1');
+  });
+});

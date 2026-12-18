@@ -412,7 +412,18 @@
         "default": "./dist/creatable-select.cjs"
       }
     },
-    "./creatable-select/style.css": "./dist/styles/creatable-select.css"
+    "./creatable-select/style.css": "./dist/styles/creatable-select.css",
+    "./date-range-picker": {
+      "import": {
+        "types": "./dist/components/date-range-picker.d.ts",
+        "default": "./dist/date-range-picker.js"
+      },
+      "require": {
+        "types": "./dist/components/date-range-picker.d.cts",
+        "default": "./dist/date-range-picker.cjs"
+      }
+    },
+    "./date-range-picker/style.css": "./dist/styles/date-range-picker.css"
   },
   "files": [
     "dist",

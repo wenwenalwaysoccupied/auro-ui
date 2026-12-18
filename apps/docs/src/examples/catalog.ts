@@ -1,5 +1,12 @@
 export const componentCatalog = [
   {
+    name: 'date-range-picker',
+    title: 'DateRangePicker',
+    chinese: '日期范围选择器',
+    group: '表单',
+    description: '选择起止日期，也可输入“近 30 天”等常用范围，核对后确认。',
+  },
+  {
     name: 'creatable-select',
     title: 'CreatableSelect',
     chinese: '可创建选择器',

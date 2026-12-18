@@ -121,6 +121,7 @@ watch(
             v-for="item in group.items"
             :key="item.name"
             :to="`/components/${item.name}`"
+            :title="`${item.title} ${item.chinese}`"
             :class="{ 'auro-sidebar__active': route.params.name === item.name }"
             ><span class="auro-sidebar__name">{{ item.title }}</span
             ><span>{{ item.chinese }}</span></RouterLink

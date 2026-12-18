@@ -2911,8 +2911,11 @@
 }
 
 .au-creatable-select__option > span {
+  flex: 1;
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .au-creatable-select__create {
@@ -2935,4 +2938,398 @@
   display: block;
   padding: 12px 10px;
   color: var(--au-color-muted);
+}
+
+/* @component date-range-picker */
+.au-date-range-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: var(--au-color-text);
+  font:
+    14px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+}
+
+.au-date-range-picker__label {
+  font-weight: 500;
+}
+
+.au-date-range-picker__control {
+  position: relative;
+}
+
+.au-date-range-picker__trigger {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 38px 8px 12px;
+  border: 1px solid var(--au-color-border);
+  border-radius: 5px;
+  background: var(--au-color-surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.au-date-range-picker__trigger:disabled,
+.au-date-range-picker__trigger[aria-disabled='true'] {
+  background: var(--au-color-background);
+  color: var(--au-color-muted);
+  cursor: not-allowed;
+}
+
+.au-date-range-picker__value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.au-date-range-picker__placeholder {
+  color: var(--au-color-muted);
+}
+
+.au-date-range-picker__clear {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 28px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--au-color-muted);
+  cursor: pointer;
+}
+
+.au-date-range-picker__clear:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.au-date-range-picker__panel {
+  position: fixed;
+  z-index: var(--au-z-dropdown);
+  box-sizing: border-box;
+  max-width: calc(100vw - 16px);
+  padding: 18px;
+  overflow: auto;
+  border: 1px solid var(--au-color-border);
+  border-radius: 6px;
+  background: var(--au-color-surface);
+  box-shadow: var(--au-shadow);
+  color: var(--au-color-text);
+  font:
+    14px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+}
+
+.au-date-range-picker__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.au-date-range-picker__heading strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.au-date-range-picker__heading > span {
+  color: var(--au-color-muted);
+  font-size: 12px;
+}
+
+.au-date-range-picker__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.au-date-range-picker__preset,
+.au-date-range-picker__action {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--au-color-border);
+  border-radius: 4px;
+  background: var(--au-color-surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.au-date-range-picker__preset[aria-pressed='true'] {
+  border-color: var(--au-color-primary);
+  background: var(--au-color-background);
+  color: var(--au-color-primary);
+}
+
+.au-date-range-picker__panel button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.au-date-range-picker__field-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--au-color-muted);
+  font-size: 13px;
+}
+
+.au-date-range-picker__expression,
+.au-date-range-picker__date {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 6px 9px;
+  border: 1px solid var(--au-color-border);
+  border-radius: 4px;
+  background: var(--au-color-surface);
+  color: inherit;
+  font: inherit;
+}
+
+.au-date-range-picker__dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.au-date-range-picker__preview {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--au-color-border);
+  border-radius: 4px;
+  background: var(--au-color-background);
+  color: var(--au-color-text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.au-date-range-picker__preview--error {
+  border-color: #e9c9c7;
+  background: #fff8f7;
+  color: #b33c35;
+}
+
+.au-date-range-picker__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.au-date-range-picker__actions .au-date-range-picker__confirm {
+  border-color: var(--au-color-primary);
+  background: var(--au-color-primary);
+  color: #fff;
+}
+
+.au-date-range-picker :where(button):focus-visible,
+.au-date-range-picker__panel :where(button, input):focus-visible {
+  outline: 3px solid var(--au-color-focus);
+  outline-offset: 1px;
+}
+
+@media (width <= 420px) {
+  .au-date-range-picker__dates {
+    grid-template-columns: 1fr;
+  }
+}
+
+.au-date-range-picker__date-control {
+  position: relative;
+}
+
+.au-date-range-picker__date-control .au-date-range-picker__date {
+  padding-right: 34px;
+  font-variant-numeric: tabular-nums;
+}
+
+.au-date-range-picker__calendar-toggle {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--au-color-muted);
+  cursor: pointer;
+}
+
+.au-date-range-picker__calendar-toggle[aria-expanded='true'] {
+  color: var(--au-color-primary);
+}
+
+.au-date-range-picker__calendar {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--au-color-border);
+}
+
+.au-date-range-picker__month-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.au-date-range-picker__month-heading strong {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.au-date-range-picker__month-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--au-color-text);
+  cursor: pointer;
+}
+
+.au-date-range-picker__month-nav:not(:disabled):hover,
+.au-date-range-picker__calendar-toggle:hover {
+  background: var(--au-color-background);
+  color: var(--au-color-primary);
+}
+
+.au-date-range-picker__grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.au-date-range-picker__grid th {
+  height: 30px;
+  color: var(--au-color-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.au-date-range-picker__grid td {
+  position: relative;
+  height: 36px;
+  padding: 0;
+}
+
+.au-date-range-picker__in-range::before {
+  position: absolute;
+  z-index: 0;
+  inset: 3px 0;
+  background: var(--au-color-background);
+  content: '';
+}
+
+.au-date-range-picker__range-start::before {
+  left: 50%;
+}
+
+.au-date-range-picker__range-end::before {
+  right: 50%;
+}
+
+.au-date-range-picker__day {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--au-color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.au-date-range-picker__day--outside {
+  color: var(--au-color-muted);
+}
+
+.au-date-range-picker__day--today {
+  border-color: var(--au-color-border);
+  color: var(--au-color-primary);
+}
+
+.au-date-range-picker__day:not(:disabled):hover {
+  background: var(--au-color-background);
+  color: var(--au-color-primary);
+}
+
+.au-date-range-picker__calendar .au-date-range-picker__day--selected {
+  border-color: var(--au-color-primary);
+  background: var(--au-color-primary);
+  color: #fff;
+}
+
+.au-date-range-picker__calendar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--au-color-muted);
+  font-size: 12px;
+}
+
+.au-date-range-picker__today {
+  padding: 2px 0 2px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--au-color-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.au-date-range-picker__panel--calendar .au-date-range-picker__dates {
+  margin-top: 0;
+}
+
+@media (width <= 420px) {
+  .au-date-range-picker__panel--calendar .au-date-range-picker__dates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
 }

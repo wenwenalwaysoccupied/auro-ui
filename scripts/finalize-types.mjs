@@ -34,6 +34,7 @@ if (process.argv[2] === 'ui') {
     breadcrumb: ['icon'],
     collapse: ['icon'],
     'creatable-select': ['icon'],
+    'date-range-picker': ['icon'],
     modal: ['button'],
     tree: ['checkbox'],
     transfer: ['checkbox', 'button'],
@@ -74,6 +75,7 @@ if (process.argv[2] === 'ui') {
     'breadcrumb',
     'collapse',
     'creatable-select',
+    'date-range-picker',
   ]) {
     const imports = ['tokens', ...(dependencies[name] ?? [])]
       .map((dep) => `@import './${dep}.css';`)

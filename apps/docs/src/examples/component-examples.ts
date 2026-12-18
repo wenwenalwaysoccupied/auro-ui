@@ -28,6 +28,24 @@ function example(file: string, title: string, description: string): ComponentExa
   };
 }
 export const componentExamples = {
+  'date-range-picker': [
+    example(
+      'DateRangePickerDemo',
+      '选择日期范围',
+      '点击快捷范围或输入“近 30 天”，核对具体日期后确认。也可以直接填写起止日期。',
+    ),
+    example(
+      'variants/DateRangePickerPresets',
+      '设置快捷范围',
+      '通过 presets 选择需要显示的快捷范围。',
+    ),
+    example(
+      'variants/DateRangePickerLimits',
+      '限制可选日期',
+      '只允许选择 2026 年内的日期，越界范围不能确认。',
+    ),
+    example('variants/DateRangePickerStates', '只读和禁用', '只读时可聚焦查看，禁用时不能操作。'),
+  ],
   'creatable-select': [
     example(
       'CreatableSelectDemo',

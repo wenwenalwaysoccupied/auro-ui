@@ -104,3 +104,37 @@ test('mobile documentation keeps component navigation separate from developer si
   );
   await page.screenshot({ path: '.artifacts/restored-docs-mobile.png' });
 });
+
+test('long component names stay inside sidebar links at desktop and mobile widths', async ({
+  page,
+}) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${docsUrl}#/components/date-range-picker`);
+    if (width === 390)
+      await page.getByRole('button', { name: '切换组件目录', exact: true }).click();
+    const sidebar = page.getByRole('complementary', { name: '组件目录', exact: true });
+    const link = sidebar.locator('a[href="#/components/date-range-picker"]');
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('title', 'DateRangePicker 日期范围选择器');
+    const bounds = (await link.boundingBox())!;
+    const labels = await link.locator('span').all();
+    const first = (await labels[0].boundingBox())!;
+    const second = (await labels[1].boundingBox())!;
+    expect(Math.abs(first.y + first.height / 2 - second.y - second.height / 2)).toBeLessThanOrEqual(
+      1,
+    );
+    if (width === 1440)
+      expect(
+        await labels[1].evaluate((element) => element.scrollWidth <= element.clientWidth),
+      ).toBe(true);
+    for (const text of await link.locator('span').all()) {
+      const box = (await text.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(bounds.x);
+      expect(box.x + box.width).toBeLessThanOrEqual(bounds.x + bounds.width);
+      expect(box.y + box.height).toBeLessThanOrEqual(bounds.y + bounds.height);
+    }
+    expect(await link.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+    await page.screenshot({ path: `/tmp/auro-sidebar-${width}.png` });
+  }
+});

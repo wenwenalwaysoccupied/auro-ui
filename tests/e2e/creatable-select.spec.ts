@@ -74,7 +74,7 @@ test('supports keyboard selection and multiple creation without closing the list
   await expect(input).toHaveValue('');
 });
 
-test('mobile list stays within viewport and long names wrap', async ({ page }) => {
+test('mobile list stays within viewport and truncates long names', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(url);
   const demo = page.getByRole('region', { name: '搜索与创建', exact: true });
@@ -83,8 +83,36 @@ test('mobile list stays within viewport and long names wrap', async ({ page }) =
   const panel = page.locator('.au-creatable-select__panel');
   await expect(panel).toBeVisible();
   const bounds = await panel.boundingBox();
+  const inputBounds = await input.boundingBox();
+  expect(Math.abs(bounds!.width - inputBounds!.width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(bounds!.x - inputBounds!.x)).toBeLessThanOrEqual(1);
+  await expect(panel.locator('[role="option"] > span').last()).toHaveCSS(
+    'text-overflow',
+    'ellipsis',
+  );
   expect(bounds!.x).toBeGreaterThanOrEqual(0);
   expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(390);
   expect(await panel.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
   await page.screenshot({ path: '/tmp/auro-creatable-select-mobile.png' });
+});
+
+test('limits typed names and keeps long existing options inside the input width', async ({
+  page,
+}) => {
+  await page.goto(url);
+  const demo = page.getByRole('region', { name: '搜索与创建', exact: true });
+  const input = demo.getByRole('combobox', { name: '分类', exact: true });
+  await input.click();
+  await input.pressSequentially('6'.repeat(70));
+  await expect(input).toHaveValue('6'.repeat(50));
+  await input.press('Enter');
+  await expect(input).toHaveAttribute('aria-expanded', 'false');
+  await input.click();
+  const option = page.getByRole('option', { name: '6'.repeat(50), exact: true });
+  await expect(option).toHaveAttribute('title', '6'.repeat(50));
+  const panel = page.locator('.au-creatable-select__panel');
+  const box = await panel.boundingBox(),
+    field = await input.boundingBox();
+  expect(Math.abs(box!.width - field!.width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(box!.x - field!.x)).toBeLessThanOrEqual(1);
 });

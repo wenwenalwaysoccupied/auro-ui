@@ -107,6 +107,77 @@ const tableSlots = [
 ];
 
 export const componentApi = {
+  'date-range-picker': {
+    props: [
+      prop(
+        'modelValue',
+        'DateRange | undefined',
+        'undefined',
+        '已确认的起止日期，使用 v-model 绑定。格式为 [YYYY-MM-DD, YYYY-MM-DD]。',
+      ),
+      prop('label', 'string', "'日期范围'", '输入区标题和可访问名称。'),
+      prop('placeholder', 'string', "'选择日期范围'", '尚未选择时的提示。'),
+      prop(
+        'presets',
+        'DateRangePreset[]',
+        "['last7', 'last30', 'thisMonth', 'lastWeek']",
+        '快捷范围，传空数组可隐藏。未知项忽略，相同项只展示一次。',
+      ),
+      prop(
+        'today',
+        'string',
+        '打开面板时的本地日期',
+        '计算相对日期的参考日，格式 YYYY-MM-DD。可传入业务时区的日期；一次打开期间保持固定。',
+      ),
+      prop('min', 'string', 'undefined', '允许的最早日期，格式 YYYY-MM-DD，包含当天。'),
+      prop('max', 'string', 'undefined', '允许的最晚日期，格式 YYYY-MM-DD，包含当天。'),
+      prop('disabled', 'boolean', 'false', '禁用选择和清空。'),
+      prop('readonly', 'boolean', 'false', '只展示已选日期，可聚焦，不能打开面板或清空。'),
+      prop('clearable', 'boolean', 'false', '显示清空按钮，清空后绑定值为 undefined。'),
+    ],
+    events: [
+      member(
+        'update:modelValue',
+        '(value: DateRange | undefined)',
+        '确认新的有效范围或主动清空时更新。',
+      ),
+      member(
+        'change',
+        '(value: DateRange | undefined)',
+        '与绑定值一起更新。填写草稿、取消或外部修改不触发。',
+      ),
+    ],
+    types: [
+      {
+        name: 'DateRange',
+        fields: [
+          member(
+            '签名',
+            '[string, string]',
+            '开始日期与结束日期，均为四位年份的 YYYY-MM-DD 字符串。日期范围包含起止当天。',
+          ),
+        ],
+      },
+      {
+        name: 'DateRangePreset',
+        fields: [
+          member('last7', "'last7'", '最近 7 天，包含参考日。'),
+          member('last30', "'last30'", '最近 30 天，包含参考日。'),
+          member('thisMonth', "'thisMonth'", '本月 1 日至参考日。'),
+          member('lastWeek', "'lastWeek'", '上周一至上周日。'),
+        ],
+      },
+    ],
+    notes: [
+      '文字输入支持：今天、昨天、近 N 天、最近 N 天、本周、本周至今、上周、上周一到周五、本月、本月至今、上月。N 为 1 至 3660 的整数，忽略空格；其他表达不解析。',
+      '“近 7 天”包含参考日及此前 6 天。“本周”和“本月”均截至参考日，周一为一周起点。上周、上月按完整自然周期计算。',
+      '选择快捷范围或输入文字只更新草稿，下方会显示具体日期和包含天数。确认后更新绑定值；Escape、取消、点击外部或焦点移出可关闭，下次打开重新读取已确认值。',
+      '面板打开后聚焦范围输入框；Tab 在面板内循环，Enter 在输入框内确认有效范围，Escape 关闭并返回触发按钮。中文输入法选词期间不确认或取消。',
+      '日期字段可直接输入 YYYY-MM-DD，点击日历按钮展开内置日历。月份通过 SVG 折角按钮切换；方向键移动日期，Home/End 移动到周一/周日，PageUp/PageDown 切换月份，配合 Shift 切换年份，Enter/空格选择。此版本不包含时分秒和对比周期。',
+      '日期运算按日历日期进行，不把 YYYY-MM-DD 转成调用方时区的时间戳。默认参考日使用浏览器本地日期；SSR 不读取当前日期，打开面板后才计算。',
+      '越界范围会提示且不能确认，不会自动截短到 min/max。快捷范围越界时禁用。min/max 配置无效时不能确认；外部绑定值不会被自动改写。',
+    ],
+  },
   'creatable-select': {
     props: [
       prop(
@@ -124,6 +195,12 @@ export const componentApi = {
       ),
       prop('label', 'string', "'请选择'", '控件标题，同时作为输入框和列表的可访问名称。'),
       prop('placeholder', 'string', "'搜索或创建选项'", '尚未选择时的提示。'),
+      prop(
+        'maxlength',
+        'number',
+        '50',
+        '搜索输入和新建名称的长度上限，取正整数，非有限值按 50 处理。按 UTF-16 长度计算；已有长选项不截断。',
+      ),
       prop('multiple', 'boolean', 'false', '多选，选中后保持列表打开；再次选择已选项可取消。'),
       prop(
         'clearable',
@@ -169,6 +246,7 @@ export const componentApi = {
       },
     ],
     notes: [
+      '下拉框与输入框同宽，长选项单行省略，悬停可查看完整名称。外部提供的已有选项不截断。',
       '搜索忽略首尾空格及大小写。名称与已有选项完全匹配时不显示创建入口，包含禁用选项。可继续选择已有项。',
       '新选项保留在组件实例内；需要跨页面保存时由 create 调用业务接口，并通过 created 同步 options。刷新、卸载后内部列表不会保留。',
       '创建中输入框只读，阻止重复创建、选择和清空。失败显示 Error.message，其他错误显示“创建失败，请重试”。',

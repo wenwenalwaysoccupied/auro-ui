@@ -45,6 +45,7 @@ export default defineConfig({
             'breadcrumb',
             'collapse',
             'creatable-select',
+            'date-range-picker',
           ].map((name) => [name, resolve(import.meta.dirname, 'src/components', name + '.ts')]),
         ),
         ...Object.fromEntries(

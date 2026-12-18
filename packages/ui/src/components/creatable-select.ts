@@ -29,6 +29,7 @@ export const CreatableSelect = installable(
       create: { type: Function as PropType<CreateOption>, required: true },
       label: { type: String, default: '请选择' },
       placeholder: { type: String, default: '搜索或创建选项' },
+      maxlength: { type: Number, default: 50 },
       multiple: Boolean,
       clearable: Boolean,
       disabled: Boolean,
@@ -76,9 +77,15 @@ export const CreatableSelect = installable(
       const filtered = computed(() =>
         options.value.filter((option) => normalize(option.label).includes(normalize(query.value))),
       );
+      const limit = computed(() =>
+        Number.isFinite(props.maxlength) ? Math.max(1, Math.floor(props.maxlength)) : 50,
+      );
+      const tooLong = computed(() => query.value.trim().length > limit.value);
+      const lengthError = computed(() => (tooLong.value ? `名称最多 ${limit.value} 个字符` : ''));
       const canCreate = computed(
         () =>
           !!query.value.trim() &&
+          !tooLong.value &&
           !options.value.some((option) => normalize(option.label) === normalize(query.value)),
       );
       const enabled = computed(() => [
@@ -159,6 +166,8 @@ export const CreatableSelect = installable(
             (option) =>
               option.value === result.value || normalize(option.label) === normalize(result.label),
           );
+          if (!existing && result.label.trim().length > limit.value)
+            throw new Error(`名称最多 ${limit.value} 个字符`);
           if (existing?.disabled) throw new Error('此选项已存在且不可选择');
           const option = existing ?? { ...result, label: result.label.trim() };
           if (!existing) created.value.push(option);
@@ -202,7 +211,7 @@ export const CreatableSelect = installable(
           ?.scrollIntoView?.({ block: 'nearest' });
       };
       return () => {
-        const message = failure.value || props.error;
+        const message = lengthError.value || failure.value || props.error;
         return h(
           'div',
           { class: ['au-creatable-select', { 'au-creatable-select--error': !!message }] },
@@ -216,6 +225,7 @@ export const CreatableSelect = installable(
                 type: 'text',
                 class: 'au-creatable-select__input',
                 autocomplete: 'off',
+                maxlength: limit.value,
                 value: open.value ? query.value : display.value,
                 placeholder: open.value && display.value ? display.value : props.placeholder,
                 disabled: props.disabled,
@@ -313,7 +323,7 @@ export const CreatableSelect = installable(
                     {
                       ref: panel,
                       class: 'au-creatable-select__panel',
-                      style: position.value,
+                      style: { ...position.value, width: position.value.minWidth },
                       onMousedown: (event: MouseEvent) => event.preventDefault(),
                     },
                     [
@@ -333,6 +343,7 @@ export const CreatableSelect = installable(
                                 id: `${id}-option-${index}`,
                                 key: `${typeof option.value}:${option.value}`,
                                 role: 'option',
+                                title: option.label,
                                 class: [
                                   'au-creatable-select__option',
                                   { 'au-creatable-select__option--active': active.value === index },
@@ -355,6 +366,7 @@ export const CreatableSelect = installable(
                                 {
                                   id: `${id}-option-${filtered.value.length}`,
                                   role: 'option',
+                                  title: `创建“${query.value.trim()}”`,
                                   class: [
                                     'au-creatable-select__option',
                                     'au-creatable-select__create',

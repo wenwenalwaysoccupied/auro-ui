@@ -1,7 +1,10 @@
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 
 /** Shared viewport positioning and lifecycle for click-open floating controls. */
-export function useFloatingPanel(isDisabled: () => boolean) {
+export function useFloatingPanel(
+  isDisabled: () => boolean,
+  options: { width?: number; maxHeight?: number } = {},
+) {
   const anchor = ref<HTMLElement>();
   const panel = ref<HTMLElement>();
   const open = ref(false);
@@ -34,18 +37,21 @@ export function useFloatingPanel(isDisabled: () => boolean) {
       return;
     }
     const width = Math.min(
-      Math.max(rect.width, panel.value?.offsetWidth ?? 0, 180),
+      options.width ?? Math.max(rect.width, panel.value?.offsetWidth ?? 0, 180),
       innerWidth - 16,
     );
     const below = innerHeight - rect.bottom - 12;
     const above = rect.top - 12;
-    const upward = below < Math.min(panel.value?.scrollHeight ?? 260, 260) && above > below;
-    const maxHeight = Math.max(0, Math.min(320, upward ? above : below));
+    const preferredHeight = options.maxHeight ?? 260;
+    const upward =
+      below < Math.min(panel.value?.scrollHeight ?? preferredHeight, preferredHeight) &&
+      above > below;
+    const maxHeight = Math.max(0, Math.min(options.maxHeight ?? 320, upward ? above : below));
     const height = Math.min(panel.value?.offsetHeight ?? maxHeight, maxHeight);
     position.value = {
       left: `${Math.max(8, Math.min(rect.left, innerWidth - width - 8))}px`,
       top: `${upward ? Math.max(8, rect.top - height - 6) : rect.bottom + 6}px`,
-      minWidth: `${Math.min(Math.max(rect.width, 180), innerWidth - 16)}px`,
+      minWidth: options.width ? '0px' : `${Math.min(Math.max(rect.width, 180), innerWidth - 16)}px`,
       maxHeight: `${maxHeight}px`,
     };
   };

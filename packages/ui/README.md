@@ -45,7 +45,7 @@ ESM 与 CJS 均附带对应类型声明。运行本仓库的 pnpm dev 可启动�
 ## 组件
 
 - 基础与布局：Button、Input、Icon、CopyButton、Space、Layout、LayoutHeader、Scrollbar。
-- 表单：Select、Radio、RadioGroup、Checkbox、CheckboxGroup、Switch、Transfer、BatchInput、InlineEdit、Textarea、Segmented、CreatableSelect。
+- 表单：Select、Radio、RadioGroup、Checkbox、CheckboxGroup、Switch、Transfer、BatchInput、InlineEdit、Textarea、Segmented、CreatableSelect、DateRangePicker。
 - 导航：HeaderMenu、Menu、Dropdown、Pagination、Breadcrumb。
 - 数据展示：Table、QueryTable、Tag、Carousel、Tree、Collapse。
 - 反馈与业务：Alert、Modal、Login、VerificationCode。
