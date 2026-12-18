@@ -1,3 +1,11 @@
+import { BatchInput } from './components/batch-input.js';
+export { BatchInput } from './components/batch-input.js';
+export type {
+  BatchInputType,
+  BatchInputResult,
+  BatchInputInstance,
+  BatchInputIssue,
+} from './components/batch-input.js';
 import { Select } from './components/select.js';
 export { Select } from './components/select.js';
 import { Dropdown } from './components/dropdown.js';
@@ -66,6 +74,7 @@ export type { LoginValues } from './components/login.js';
 declare const __AURO_VERSION__: string;
 export const version = typeof __AURO_VERSION__ === 'undefined' ? 'development' : __AURO_VERSION__;
 const components = {
+  BatchInput,
   Select,
   Dropdown,
   Radio,

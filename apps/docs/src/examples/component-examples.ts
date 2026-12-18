@@ -28,6 +28,18 @@ function example(file: string, title: string, description: string): ComponentExa
   };
 }
 export const componentExamples = {
+  'batch-input': [
+    example(
+      'BatchInputDemo',
+      '批量添加邮箱',
+      '粘贴邮箱列表，自动合并重复项。点击红色条目可修改格式错误。',
+    ),
+    example(
+      'variants/BatchInputRules',
+      '手机号、自定义校验与数量限制',
+      '可设置输入类型和校验规则，超出数量限制的内容会保留在输入区。',
+    ),
+  ],
   select: [
     example('variants/SelectBasic', '基础选择与清空', '选择后关闭列表，点击清空按钮可取消选择。'),
     example('variants/SelectMultiple', '搜索与多选', '输入关键词查找选项；多选时列表保持打开。'),

@@ -659,4 +659,98 @@ export const componentApi = {
     ],
     notes: ['超过上限时 title 和可访问名称保留完整数值。字符串（包括字符串“0”）按文字展示。'],
   },
+  'batch-input': {
+    props: [
+      prop(
+        'modelValue',
+        'string[]',
+        '[]',
+        '已添加的内容，使用 v-model 绑定。格式错误的内容也会保留，提交前可调用 validate 检查。',
+      ),
+      prop(
+        'type',
+        "'text' | 'email' | 'phone'",
+        "'text'",
+        'text 只拆分和去重；email 检查邮箱基本格式并转为小写；phone 检查 11 位中国大陆手机号。不验证邮箱或号码是否真实存在。',
+      ),
+      prop('label', 'string', "'批量输入'", '输入区标题，同时作为输入框名称。'),
+      prop(
+        'placeholder',
+        'string',
+        "'粘贴多项内容，或输入后按 Enter 添加'",
+        '输入区为空时的提示。',
+      ),
+      prop(
+        'max',
+        'number',
+        '100',
+        '最多添加的条目数，包含格式错误的条目。取非负整数；无效数字按 100 处理。超限内容保留在输入区，不会截断。',
+      ),
+      prop('disabled', 'boolean', 'false', '禁用输入、编辑和删除。'),
+      prop('readonly', 'boolean', 'false', '只读，保留内容展示和复制，不能添加、编辑或删除。'),
+      prop(
+        'validator',
+        '(value: string) => true | string',
+        'undefined',
+        '同步校验函数，返回 true 表示通过，返回字符串作为错误说明。设置后替代内置格式校验。',
+      ),
+    ],
+    events: [
+      member(
+        'update:modelValue',
+        '(values: string[])',
+        '添加、编辑、删除或清空列表后更新。未提交的输入草稿不在数组中。',
+      ),
+      member('change', '(values: string[])', '用户操作改变数组时触发；直接修改绑定值不会触发。'),
+      member(
+        'import',
+        '(result: BatchInputResult)',
+        '粘贴或手动添加一批内容后触发，返回处理结果；编辑和删除不会触发。',
+      ),
+    ],
+    methods: [
+      member('focus', '() => void', '聚焦输入区。'),
+      member(
+        'hasPending',
+        '() => boolean',
+        '输入区有未添加的草稿或有条目正在编辑时返回 true，可在提交前检查。',
+      ),
+      member(
+        'add',
+        '(text: string) => void',
+        '追加一段文本，与输入草稿一起拆分并添加。复用粘贴时的去重、校验和数量限制；不会丢弃现有草稿。',
+      ),
+      member('commit', '() => void', '把输入草稿拆分后添加到列表，禁用或只读时不执行。'),
+      member(
+        'validate',
+        '() => BatchInputIssue[]',
+        '检查当前数组，返回格式错误的条目；全部通过时返回空数组。不包含输入区中尚未添加的草稿。',
+      ),
+    ],
+    types: [
+      {
+        name: 'BatchInputResult',
+        fields: [
+          member('values', 'string[]', '本次处理后的完整列表，可能包含格式错误的内容。'),
+          member('added', 'string[]', '本次新增的内容。'),
+          member('duplicates', 'string[]', '本次因重复而跳过的内容。'),
+          member('overflow', 'string[]', '超出数量上限的内容，仍保留在输入区。'),
+        ],
+      },
+      {
+        name: 'BatchInputIssue',
+        fields: [
+          member('index', 'number', '在当前数组中的位置，从 0 开始。'),
+          member('value', 'string', '格式错误的内容。'),
+          member('message', 'string', '错误说明。'),
+        ],
+      },
+    ],
+    notes: [
+      '粘贴文本支持逗号、中文逗号、分号、中文分号、顿号、空格、制表符和换行分隔。适合简单列表，不按 CSV 引号或 Excel 列结构解析。普通文本中的空格也会作为分隔符。',
+      '去除每项首尾空格后去重；邮箱转为小写后比较，其他类型区分大小写。外部传入的数组不会被自动修改或去重。',
+      '输入后按 Enter 或点击添加，Shift+Enter 换行；中文输入法选词期间不会提交。点击条目编辑，Enter 保存、Escape 取消。清空列表不会清除输入草稿。',
+      '修改时会校验格式，空值或重复内容不能保存。初次粘贴时保留错误项，便于集中修正；自定义 validator 仅支持同步校验。',
+    ],
+  },
 } satisfies Record<string, ComponentApi>;

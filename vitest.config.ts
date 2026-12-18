@@ -11,7 +11,7 @@ export default defineConfig({
       provider: 'v8',
       include: [
         'packages/utils/src/core/**/*.ts',
-        'packages/ui/src/components/{button,input,header-menu,menu,modal,carousel,table,query-table,select,dropdown,radio,checkbox,tree,transfer,alert,switch}.ts',
+        'packages/ui/src/components/{button,input,header-menu,menu,modal,carousel,table,query-table,select,dropdown,radio,checkbox,tree,transfer,alert,switch,batch-input}.ts',
         'packages/ui/src/internal/**/*.ts',
       ],
       reporter: ['text', 'html', 'json-summary'],

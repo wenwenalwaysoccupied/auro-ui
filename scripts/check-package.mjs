@@ -32,6 +32,7 @@ try {
     alert: ['Alert'],
     switch: ['Switch'],
     badge: ['Badge'],
+    'batch-input': ['BatchInput'],
   };
   writeFileSync(join(consumer, 'common-entries.json'), JSON.stringify(commonEntries));
   for (const pkg of ['ui', 'utils']) {
@@ -115,7 +116,7 @@ console.log('All new component subpaths, ESM/CJS, plugin installation and SSR pa
   for (const extension of ['mts', 'cts'])
     writeFileSync(
       join(consumer, `types.${extension}`),
-      `import {Button, type MenuItem} from '@aurorz/ui';\nimport { HeaderMenu } from '@aurorz/ui/header-menu';\nimport { Select, type SelectValue } from '@aurorz/ui/select';\nimport { Radio, RadioGroup } from '@aurorz/ui/radio';\nimport { Checkbox, CheckboxGroup } from '@aurorz/ui/checkbox';\nimport { Tree, type TreeNode } from '@aurorz/ui/tree';\nimport { Transfer, type TransferItem } from '@aurorz/ui/transfer';\nimport { Dropdown, type DropdownItem } from '@aurorz/ui/dropdown';\nimport { Alert, type AlertType } from '@aurorz/ui/alert';\nimport { Switch } from '@aurorz/ui/switch';\nimport { formatDate } from '@aurorz/utils';\nimport { createStorage } from '@aurorz/utils/browser';\nimport { useMouse } from '@aurorz/utils/vue';\nconst items: MenuItem[] = [{key:'home',label:'Home'}];const selected: SelectValue = [1]; const nodes: TreeNode[] = [{key:1,label:'One'}]; const data: TransferItem[] = nodes; const actions: DropdownItem[] = [{key:'edit',label:'Edit'}]; const tone: AlertType = 'info'; void [Select,Radio,RadioGroup,Checkbox,CheckboxGroup,Tree,Transfer,Dropdown,Alert,Switch,selected,nodes,data,actions,tone];void [Button,HeaderMenu,items,formatDate,createStorage,useMouse];\n`,
+      `import {Button, type MenuItem} from '@aurorz/ui';\nimport { HeaderMenu } from '@aurorz/ui/header-menu';\nimport { Select, type SelectValue } from '@aurorz/ui/select';\nimport { Radio, RadioGroup } from '@aurorz/ui/radio';\nimport { Checkbox, CheckboxGroup } from '@aurorz/ui/checkbox';\nimport { Tree, type TreeNode } from '@aurorz/ui/tree';\nimport { Transfer, type TransferItem } from '@aurorz/ui/transfer';\nimport { Dropdown, type DropdownItem } from '@aurorz/ui/dropdown';\nimport { Alert, type AlertType } from '@aurorz/ui/alert';\nimport { Switch } from '@aurorz/ui/switch';\nimport { BatchInput, type BatchInputResult, type BatchInputInstance } from '@aurorz/ui/batch-input';\nconst batch: BatchInputResult = { values: [], added: [], duplicates: [], overflow: [] }; const batchRef = null as BatchInputInstance | null; void [BatchInput, batch, batchRef];\nimport { formatDate } from '@aurorz/utils';\nimport { createStorage } from '@aurorz/utils/browser';\nimport { useMouse } from '@aurorz/utils/vue';\nconst items: MenuItem[] = [{key:'home',label:'Home'}];const selected: SelectValue = [1]; const nodes: TreeNode[] = [{key:1,label:'One'}]; const data: TransferItem[] = nodes; const actions: DropdownItem[] = [{key:'edit',label:'Edit'}]; const tone: AlertType = 'info'; void [Select,Radio,RadioGroup,Checkbox,CheckboxGroup,Tree,Transfer,Dropdown,Alert,Switch,selected,nodes,data,actions,tone];void [Button,HeaderMenu,items,formatDate,createStorage,useMouse];\n`,
     );
   execFileSync(
     process.execPath,
@@ -184,6 +185,7 @@ console.log('All new component subpaths, ESM/CJS, plugin installation and SSR pa
     '.au-alert',
     '.au-switch',
     '.au-badge',
+    '.au-batch-input',
     '.au-button',
     '.au-spinner',
   ])

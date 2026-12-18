@@ -313,7 +313,18 @@
         "default": "./dist/badge.cjs"
       }
     },
-    "./badge/style.css": "./dist/styles/badge.css"
+    "./badge/style.css": "./dist/styles/badge.css",
+    "./batch-input": {
+      "import": {
+        "types": "./dist/components/batch-input.d.ts",
+        "default": "./dist/batch-input.js"
+      },
+      "require": {
+        "types": "./dist/components/batch-input.d.cts",
+        "default": "./dist/batch-input.cjs"
+      }
+    },
+    "./batch-input/style.css": "./dist/styles/batch-input.css"
   },
   "files": [
     "dist",

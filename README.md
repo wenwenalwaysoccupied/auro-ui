@@ -40,16 +40,17 @@ import { useMouse } from '@aurorz/utils/vue';
 
 组件库提供以下常用组件。site 默认只引入 Button 和 Dropdown；测试其他组件时，在 `apps/site/src/App.vue` 中添加对应组件及样式即可。
 
-| 组件                     | 常用能力                                   |
-| ------------------------ | ------------------------------------------ |
-| Select                   | 下拉单选、多选、搜索、清空、禁用项         |
-| Dropdown                 | 下拉操作菜单、禁用、分隔、危险项、键盘导航 |
-| Radio / RadioGroup       | 独立单选框、单选组、原生键盘操作           |
-| Checkbox / CheckboxGroup | 多选、全选、半选、数量限制                 |
-| Tree                     | 展开、选中、父子关联勾选、独立勾选、搜索   |
-| Transfer                 | 双向移动、两侧搜索、全选、禁用项           |
-| Alert                    | 信息、成功、警告、错误提示及关闭事件       |
-| Switch                   | 状态文字、禁用、异步加载                   |
+| 组件                     | 常用能力                                     |
+| ------------------------ | -------------------------------------------- |
+| Select                   | 下拉单选、多选、搜索、清空、禁用项           |
+| Dropdown                 | 下拉操作菜单、禁用、分隔、危险项、键盘导航   |
+| Radio / RadioGroup       | 独立单选框、单选组、原生键盘操作             |
+| Checkbox / CheckboxGroup | 多选、全选、半选、数量限制                   |
+| Tree                     | 展开、选中、父子关联勾选、独立勾选、搜索     |
+| Transfer                 | 双向移动、两侧搜索、全选、禁用项             |
+| Alert                    | 信息、成功、警告、错误提示及关闭事件         |
+| Switch                   | 状态文字、禁用、异步加载                     |
+| BatchInput               | 粘贴拆分、去重、格式校验、逐项编辑和数量限制 |
 
 原有 Button、Input、Icon、Space、Layout、HeaderMenu、Menu、Table、QueryTable、Tag、Carousel、Scrollbar、Modal、Login 和 VerificationCode 继续保留。新组件均支持根入口和组件子路径；Tree 与 Transfer 的独立样式会自动包含其依赖组件样式。
 

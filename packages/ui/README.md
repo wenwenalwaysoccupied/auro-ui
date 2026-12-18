@@ -13,6 +13,17 @@ import { Button } from '@aurorz/ui/button';
 import '@aurorz/ui/button/style.css';
 ```
 
+## 批量输入
+
+BatchInput 将粘贴的简单文本列表拆分为条目，自动去重并保留格式错误供编辑。支持邮箱基本格式、11 位中国大陆手机号及自定义同步校验。
+
+```ts
+import { BatchInput, type BatchInputInstance } from '@aurorz/ui/batch-input';
+import '@aurorz/ui/batch-input/style.css';
+```
+
+通过 v-model 绑定字符串数组。格式错误仍包含在数组中，提交前使用实例的 validate() 检查；hasPending() 检查是否存在未添加草稿或未保存编辑。max 限制条目数量，超限内容保留在输入区。仅解析常见分隔符，不按 CSV 引号规则解析，也不检查邮箱或手机号是否真实存在。
+
 ## 运行环境
 
 Node.js 20.19+；组件需要 Vue 3.5+；纯工具可在 Node 环境使用，浏览器能力需现代浏览器。
@@ -26,7 +37,7 @@ ESM 与 CJS 均附带对应类型声明。运行本仓库的 pnpm dev 可启动�
 ## 组件
 
 - 基础与布局：Button、Input、Icon、Space、Layout、LayoutHeader、Scrollbar。
-- 表单：Select、Radio、RadioGroup、Checkbox、CheckboxGroup、Switch、Transfer。
+- 表单：Select、Radio、RadioGroup、Checkbox、CheckboxGroup、Switch、Transfer、BatchInput。
 - 导航：HeaderMenu、Menu、Dropdown。
 - 数据展示：Table、QueryTable、Tag、Carousel、Tree。
 - 反馈与业务：Alert、Modal、Login、VerificationCode。

@@ -1873,3 +1873,249 @@
   height: 8px;
   padding: 0;
 }
+
+/* @component batch-input */
+.au-batch-input {
+  width: 100%;
+  color: var(--au-color-text);
+  font:
+    14px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+}
+
+.au-batch-input__label {
+  display: block;
+  margin-bottom: 10px;
+  color: #344054;
+  font-weight: 500;
+}
+
+.au-batch-input__surface {
+  padding: 16px;
+  border: 1px solid #cfd5dc;
+  border-radius: var(--au-radius);
+  background: var(--au-color-surface);
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.au-batch-input__surface:focus-within {
+  border-color: var(--au-color-primary);
+  box-shadow: 0 0 0 3px var(--au-color-focus);
+}
+
+.au-batch-input__surface--invalid {
+  border-color: #d99f96;
+}
+
+.au-batch-input__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.au-batch-input__item {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #e2e6e9;
+  border-radius: 5px;
+  background: #f5f7f8;
+}
+
+.au-batch-input__value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #475467;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.au-batch-input__value span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.au-batch-input__value .au-icon {
+  flex-shrink: 0;
+}
+
+.au-batch-input__remove,
+.au-batch-input__editor button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #667085;
+  cursor: pointer;
+}
+
+.au-batch-input__remove:hover,
+.au-batch-input__editor button:hover {
+  background: #e7ebef;
+  color: #344054;
+}
+
+.au-batch-input__item--invalid {
+  border-color: #edc4bd;
+  background: #fff5f3;
+}
+
+.au-batch-input__item--invalid .au-batch-input__value {
+  color: #ac3d2f;
+}
+
+.au-batch-input__editor {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  padding-left: 8px;
+}
+
+.au-batch-input__editor :where(input) {
+  width: 210px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #344054;
+  font: inherit;
+  font-size: 13px;
+}
+
+.au-batch-input__draft {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 66px;
+  padding: 4px 0;
+  border: 0;
+  outline: 0;
+  resize: vertical;
+  background: transparent;
+  color: #344054;
+  font: inherit;
+  line-height: 1.8;
+}
+
+.au-batch-input__draft::placeholder {
+  color: #8a929e;
+}
+
+.au-batch-input__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  color: #7a828d;
+  font-size: 13px;
+}
+
+.au-batch-input__add {
+  min-height: 30px;
+  padding: 4px 12px;
+  border: 1px solid #d6dce1;
+  border-radius: 4px;
+  background: #fff;
+  color: #475467;
+  font: inherit;
+  cursor: pointer;
+}
+
+.au-batch-input__add:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.au-batch-input__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.au-batch-input__summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #667085;
+  font-size: 13px;
+}
+
+.au-batch-input__invalid,
+.au-batch-input__clear {
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #667085;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.au-batch-input__invalid {
+  color: #ac3d2f;
+}
+
+.au-batch-input__status {
+  min-height: 20px;
+  margin: 8px 0 0;
+  color: #667085;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.au-batch-input__error {
+  margin: 6px 0 12px;
+  color: #ac3d2f;
+  font-size: 13px;
+}
+
+.au-batch-input button:focus-visible {
+  outline: 3px solid var(--au-color-focus);
+  outline-offset: 2px;
+}
+
+.au-batch-input--disabled {
+  opacity: 0.55;
+}
+
+.au-batch-input__value:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.au-batch-input--disabled .au-batch-input__draft {
+  cursor: not-allowed;
+}

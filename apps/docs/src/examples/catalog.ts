@@ -167,4 +167,11 @@ export const componentCatalog = [
     group: '数据',
     description: '在按钮、头像旁显示未读数量或小红点。',
   },
+  {
+    name: 'batch-input',
+    title: 'BatchInput',
+    chinese: '批量输入',
+    group: '表单',
+    description: '粘贴多项内容后自动拆分和去重，格式错误可以直接修改。',
+  },
 ] as const;

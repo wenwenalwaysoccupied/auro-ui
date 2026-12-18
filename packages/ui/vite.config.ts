@@ -36,6 +36,7 @@ export default defineConfig({
             'alert',
             'switch',
             'badge',
+            'batch-input',
           ].map((name) => [name, resolve(import.meta.dirname, 'src/components', name + '.ts')]),
         ),
         ...Object.fromEntries(
