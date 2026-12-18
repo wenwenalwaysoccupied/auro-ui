@@ -35,6 +35,8 @@ Select 支持单选、多选、搜索、清空和禁用选项；Tree 支持选�
 
 组件样式可使用统一入口 `@aurorz/ui/style.css`，也可从 `@aurorz/ui/select/style.css` 等组件子路径导入；Tree 与 Transfer 的样式入口包含依赖样式。组件支持服务端渲染，Select 与 Dropdown 的浮层在客户端打开后挂载到 body。
 
+仓库开发请阅读 [新增组件开发流程](https://github.com/wenwenalwaysoccupied/auro-ui/blob/master/packages/ui/docs/development.md)，包含必须修改的导出、样式、文档、测试和构建文件。
+
 ## License
 
 MIT © aurorz

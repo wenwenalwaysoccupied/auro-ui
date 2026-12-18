@@ -1,5 +1,13 @@
 # 参与贡献
 
+## 完整操作指南
+
+按本次任务选择对应指南，文件清单、实现示例、文档同步位置和检查命令都已逐项列出：
+
+- [新增组件：实现、导出、样式、示例、API 与包验证](packages/ui/docs/development.md)
+- [新增函数：入口选择、参数交互、完整调用与测试](packages/utils/docs/development.md)
+- [完整协作流程：改哪些文档、Changeset、pnpm commit、双远程推送与发布](docs/development-workflow.md)
+
 ## 开发命令
 
 ```sh
@@ -19,7 +27,7 @@ pnpm check
 
 ## 提交
 
-使用 `pnpm commit` 进入 git-cz。也可手写 `fix(ui): 修复菜单定位`。支持 scope：ui、utils、site、docs、repo、release。
+先核对并暂存本次文件，再使用 `pnpm commit` 进入 git-cz。支持 scope：ui、utils、site、docs、repo、release。完整顺序是 git diff → git add → git diff --cached → pnpm commit → git push；Changeset 随公开包改动一起提交。
 
 首次提交也使用相同命令，先执行 `git add .`。提交入口会检查暂存内容，再启动向导，兼容尚无 HEAD 的新仓库。可使用 `pnpm commit --dry-run` 预览消息而不创建提交。
 
@@ -35,4 +43,4 @@ pnpm dev 或 pnpm dev:docs 启动 5173 文档演示站，文档组件示例集�
 
 ## 覆盖率
 
-当前门禁统计核心纯函数和 Button、Input、HeaderMenu、Menu、Modal、Carousel、Table、QueryTable 及其内部交互模块，目标：语句/函数/行 80%，分支 70%。其余组件已有独立交互用例，后续逐步纳入统计；不将未统计代码描述为已达到 80%。
+当前覆盖率以 vitest.config.ts 的 include 为准：统计 utils/core、列出的组件与 ui/internal 模块，门禁为语句/函数/行 80%、分支 70%。browser / vue 工具及未列入的组件不自动纳入统计，不能将已有测试或整体百分比描述为所有代码均已达到门禁。

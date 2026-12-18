@@ -73,6 +73,12 @@ pnpm check           # 全量质量门禁
 
 ## 提交与发布
 
+开发与维护的详细步骤：
+
+- [如何新增组件、接入导出和文档](packages/ui/docs/development.md)
+- [如何新增函数、接入示例和 API](packages/utils/docs/development.md)
+- [完整操作清单：文档同步、验证、Git 提交与发布](docs/development-workflow.md)
+
 ```sh
 pnpm commit
 pnpm changeset

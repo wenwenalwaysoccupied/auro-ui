@@ -22,7 +22,7 @@ Node.js 20.19+；组件需要 Vue 3.5+；纯工具可在 Node 环境使用，浏
 
 默认纯函数；browser：浏览器 API；vue：Vue 组合式函数；compat：旧默认对象的迁移辅助。
 
-ESM 与 CJS 均附带对应类型声明。运行本仓库的 pnpm dev 可查看 API 与交互示例；迁移说明见 docs/migration.md。
+ESM 与 CJS 均附带对应类型声明。运行本仓库的 pnpm dev 可查看 API 与交互示例。仓库开发请阅读 [新增函数开发流程](https://github.com/wenwenalwaysoccupied/auro-ui/blob/master/packages/utils/docs/development.md)，包含入口选择、函数实现、API 文档、交互示例与验证步骤。
 
 ## License
 

@@ -4,6 +4,8 @@
 
 本文针对当前 Auro UI 项目：代码托管在 Gitee，组件和工具包发布到 npm，5173 为文档演示站，5174 site 只用于本地开发。Gitee 不负责存放 npm 包，也不需要将 site 部署到 Gitee Pages。
 
+日常开发、文档同步、pnpm commit、GitHub / Gitee 双远程和 GitHub Release 前置设置，另见 [完整开发与提交流程](development-workflow.md)。本文中的 Gitee / 本地发包流程与 GitHub 自动发布应选择一种执行，避免同一版本重复操作。
+
 ## 1. 当前配置
 
 | 项目                 | 当前值                                                |
