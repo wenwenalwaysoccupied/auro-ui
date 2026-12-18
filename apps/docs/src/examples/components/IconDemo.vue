@@ -102,7 +102,7 @@ import '@aurorz/ui/style.css';
     <section aria-label="图标按钮">
       <h3>用于按钮</h3>
       <Space :gap="12" wrap>
-        <Button variant="primary" @click="count++">
+        <Button type="primary" @click="count++">
           <template #icon><Icon name="plus" :size="18" /></template>
           新增
         </Button>
@@ -110,7 +110,7 @@ import '@aurorz/ui/style.css';
           <template #icon><Icon name="check" :size="18" /></template>
           完成
         </Button>
-        <Button variant="ghost" aria-label="清空新增数量" @click="count = 0">
+        <Button type="text" aria-label="清空新增数量" @click="count = 0">
           <Icon name="close" :size="20" />
         </Button>
         <span role="status">已新增 {{ count }} 项</span>

@@ -14,6 +14,12 @@ test('5173 documents every component while 5174 remains a plain developer site',
   await expect(navigation.getByRole('link')).toHaveCount(3);
   await expect(navigation.getByRole('link', { name: '工具函数', exact: true })).toBeVisible();
   await expect(navigation.getByRole('link', { name: /site|开发/i })).toHaveCount(0);
+  await expect(
+    page.getByRole('link', { name: '在 GitHub 查看 Auro UI 源码', exact: true }),
+  ).toHaveAttribute('href', 'https://github.com/wenwenalwaysoccupied/auro-ui');
+  await expect(
+    page.getByRole('link', { name: '在 GitHub 查看 Auro UI 源码', exact: true }),
+  ).toContainText('Github');
   for (const item of componentCatalog) {
     await page.goto(`${docsUrl}#/components/${item.name}`);
     await expect(page.locator('h1')).toHaveText(`${item.title}${item.chinese}`);

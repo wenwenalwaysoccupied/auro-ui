@@ -13,8 +13,6 @@ const visible = ref(false);
       ></template
     >
     <p>使用 title 和 footer 插槽替换默认标题与操作区。</p>
-    <template #footer="{ close }"
-      ><Button variant="primary" @click="close">我知道了</Button></template
-    >
+    <template #footer="{ close }"><Button type="primary" @click="close">我知道了</Button></template>
   </Modal>
 </template>

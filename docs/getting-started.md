@@ -23,7 +23,7 @@ import '@aurorz/ui/button/style.css';
 </script>
 
 <template>
-  <Button variant="primary">开始构建</Button>
+  <Button type="primary">开始构建</Button>
 </template>
 ```
 

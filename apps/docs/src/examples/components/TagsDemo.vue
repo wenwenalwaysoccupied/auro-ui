@@ -10,7 +10,7 @@ function remove(tag: string) {
 <template>
   <Space>
     <Tag v-for="tag in tags" :key="tag" closable @close="remove(tag)">{{ tag }}</Tag>
-    <Button size="small" variant="ghost" @click="tags = ['Vue', 'TypeScript', 'Auro UI']"
+    <Button size="small" type="text" @click="tags = ['Vue', 'TypeScript', 'Auro UI']"
       >重置标签</Button
     >
   </Space>

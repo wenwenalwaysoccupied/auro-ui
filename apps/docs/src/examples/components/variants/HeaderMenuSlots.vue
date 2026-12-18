@@ -19,7 +19,7 @@ const items = [
     <template #logo><strong class="auro-header-slots-demo__brand">Auro</strong></template>
     <template #user
       ><Button
-        variant="ghost"
+        type="text"
         class="auro-header-slots-demo__button"
         aria-label="切换当前用户"
         @click="user = user === '林一' ? '访客' : '林一'"

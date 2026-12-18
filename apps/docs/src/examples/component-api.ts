@@ -110,30 +110,61 @@ export const componentApi = {
   ...commonComponentApi,
   button: {
     props: [
+      prop('block', 'boolean', 'false', '将按钮宽度撑满父容器。'),
+      prop('danger', 'boolean', 'false', '标记危险操作，可与不同 type 组合使用。'),
       prop(
-        'variant',
-        "'primary' | 'secondary' | 'ghost' | 'danger'",
-        "'secondary'",
-        '按钮外观。primary 用于主要操作，secondary 用于普通操作，ghost 隐去边框，danger 表示危险操作。',
+        'disabled',
+        'boolean',
+        'false',
+        '禁用按钮，不触发 click；链接按钮同时阻止跳转和键盘聚焦。',
+      ),
+      prop(
+        'ghost',
+        'boolean',
+        'false',
+        '背景透明，默认使用白色文字与边框，适合深色背景；可与 primary、danger 组合。',
+      ),
+      prop(
+        'href',
+        'string',
+        'undefined',
+        '跳转地址。设置后渲染为 a 链接；禁用或加载时移除跳转地址。',
+      ),
+      prop(
+        'htmlType',
+        "'button' | 'submit' | 'reset'",
+        "'button'",
+        '原生 button 类型，与外观 type 独立；仅在未设置 href 时生效。',
+      ),
+      prop(
+        'loading',
+        'boolean | { delay: number }',
+        'false',
+        '显示加载图标并阻止操作。delay 单位为毫秒，延迟结束后进入加载状态；设为 false 取消计时。',
+      ),
+      prop(
+        'shape',
+        "'default' | 'circle' | 'round'",
+        "'default'",
+        '按钮形状：常规、圆形、胶囊。圆形适合只显示图标。',
       ),
       prop(
         'size',
-        "'small' | 'medium' | 'large'",
-        "'medium'",
-        '按钮尺寸，同时调整高度、内边距和字号。',
+        "'small' | 'middle' | 'large'",
+        "'middle'",
+        '按钮尺寸，调整高度、内边距和字号。',
       ),
-      prop('disabled', 'boolean', 'false', '禁用按钮，原生 disabled 生效，不触发 click。'),
       prop(
-        'loading',
-        'boolean',
-        'false',
-        '显示加载图标并禁用点击。保留文字，icon 插槽暂时被加载图标替换。',
+        'target',
+        'string',
+        'undefined',
+        '链接打开位置，例如 _self、_blank；仅设置 href 时生效。',
       ),
       prop(
         'type',
-        "'button' | 'submit' | 'reset'",
-        "'button'",
-        '原生 button 类型。在表单中提交时设为 submit；默认不触发表单提交。',
+        "'primary' | 'ghost' | 'dashed' | 'link' | 'text' | 'default'",
+        "'default'",
+        '按钮外观：主要、幽灵、虚线、链接、文字和默认按钮。危险操作通过 danger 设置。',
       ),
     ],
     events: [
@@ -146,9 +177,6 @@ export const componentApi = {
     slots: [
       member('default', '—', '按钮内容，通常为操作文字。'),
       member('icon', '—', '前置图标；loading=true 时由加载图标替换。'),
-    ],
-    notes: [
-      '支持原生 button 属性，例如 name、value、form、aria-label。只有图标的按钮应提供 aria-label。',
     ],
   },
   input: {

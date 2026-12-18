@@ -56,7 +56,7 @@ export type {
 export type { QueryTableChange } from './components/query-table.js';
 export type { InputInstance } from './components/input.js';
 export type { CarouselItem } from './components/carousel.js';
-export type { ButtonVariant } from './components/button.js';
+export type { ButtonType, ButtonSize, ButtonShape, ButtonLoading } from './components/button.js';
 export type { TagTone } from './components/tags.js';
 export type { LoginValues } from './components/login.js';
 declare const __AURO_VERSION__: string;

@@ -15,7 +15,7 @@ const items = [
 </script>
 
 <template>
-  <Button @click="count++">点击 {{ count }} 次</Button>
+  <Button type="primary" @click="count++">点击 {{ count }} 次</Button>
   <Dropdown :items="items" label="下拉菜单" @select="(item) => (action = item.label)" />
   <p role="status">当前操作：{{ action }}</p>
 </template>

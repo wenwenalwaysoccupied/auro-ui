@@ -29,7 +29,7 @@ describe('Button and Input', () => {
     const wrapper = mount(Button, {
       attrs: { 'aria-label': 'save' },
       slots: { default: 'Save', icon: '+' },
-      props: { variant: 'primary', size: 'large' },
+      props: { type: 'primary', size: 'large' },
     });
     await wrapper.trigger('click');
     expect(wrapper.emitted('click')).toHaveLength(1);
@@ -49,6 +49,77 @@ describe('Button and Input', () => {
       wrapper.unmount();
     },
   );
+  it('keeps appearance type separate from native form behavior', async () => {
+    const submitted = vi.fn((event: Event) => event.preventDefault());
+    const reset = vi.fn((event: Event) => event.preventDefault());
+    const wrapper = mount(
+      {
+        render: () =>
+          h('form', { onSubmit: submitted, onReset: reset }, [
+            h(Button, { type: 'primary' }, () => 'Save'),
+            h(Button, { htmlType: 'submit' }, () => 'Submit'),
+            h(Button, { htmlType: 'reset' }, () => 'Reset'),
+          ]),
+      },
+      { attachTo: document.body },
+    );
+    const buttons = wrapper.findAll('button');
+    expect(buttons[0].attributes('type')).toBe('button');
+    buttons[0].element.click();
+    expect(submitted).not.toHaveBeenCalled();
+    buttons[1].element.click();
+    expect(submitted).toHaveBeenCalledTimes(1);
+    buttons[2].element.click();
+    expect(reset).toHaveBeenCalledTimes(1);
+    wrapper.unmount();
+  });
+  it('supports link targets and blocks navigation while disabled or loading', async () => {
+    const wrapper = mount(Button, {
+      props: { type: 'link', href: '/docs', target: '_blank' },
+    });
+    expect(wrapper.element.tagName).toBe('A');
+    expect(wrapper.attributes('href')).toBe('/docs');
+    expect(wrapper.attributes('target')).toBe('_blank');
+    expect(wrapper.attributes('rel')).toContain('noopener');
+    expect(wrapper.attributes('type')).toBeUndefined();
+    for (const props of [{ disabled: true }, { disabled: false, loading: true }]) {
+      await wrapper.setProps(props);
+      const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+      wrapper.element.dispatchEvent(event);
+      expect(event.defaultPrevented).toBe(true);
+      expect(wrapper.emitted('click')).toBeUndefined();
+      expect(wrapper.attributes('href')).toBeUndefined();
+      expect(wrapper.attributes('aria-disabled')).toBe('true');
+      expect(wrapper.attributes('role')).toBe('link');
+      expect(wrapper.attributes('tabindex')).toBe('-1');
+    }
+    await wrapper.setProps({ loading: false });
+    expect(wrapper.attributes('href')).toBe('/docs');
+    expect(wrapper.attributes('aria-disabled')).toBeUndefined();
+    wrapper.unmount();
+  });
+  it('delays loading, cancels pending timers and restores the icon slot', async () => {
+    vi.useFakeTimers();
+    const wrapper = mount(Button, { props: { loading: { delay: 200 } }, slots: { icon: '+' } });
+    expect(wrapper.attributes('disabled')).toBeUndefined();
+    expect(wrapper.text()).toBe('+');
+    await vi.advanceTimersByTimeAsync(199);
+    expect(wrapper.find('.au-spinner').exists()).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(wrapper.find('.au-spinner').exists()).toBe(true);
+    expect(wrapper.attributes('disabled')).toBeDefined();
+    await wrapper.trigger('click');
+    expect(wrapper.emitted('click')).toBeUndefined();
+    await wrapper.setProps({ loading: false });
+    expect(wrapper.text()).toBe('+');
+    await wrapper.setProps({ loading: { delay: 200 } });
+    await wrapper.setProps({ loading: false });
+    await vi.advanceTimersByTimeAsync(300);
+    expect(wrapper.find('.au-spinner').exists()).toBe(false);
+    await wrapper.setProps({ loading: { delay: 200 } });
+    wrapper.unmount();
+    expect(vi.getTimerCount()).toBe(0);
+  });
   it('renders default state, emits input/change, and clears controlled input', async () => {
     const wrapper = mount(Input, {
       props: { label: 'Name', modelValue: 'Auro', error: 'Required', clearable: true },
@@ -353,6 +424,7 @@ describe('data and business components', () => {
     const inputs = wrapper.findAll('input');
     await inputs[0].setValue(' auro ');
     await inputs[1].setValue('secret');
+    expect(wrapper.get('button').attributes('type')).toBe('submit');
     await wrapper.trigger('submit');
     expect(wrapper.emitted('submit')?.[0]).toEqual([{ username: 'auro', password: 'secret' }]);
     wrapper.unmount();

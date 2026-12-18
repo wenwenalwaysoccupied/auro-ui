@@ -48,7 +48,7 @@ const rows = [
         <article class="auro-gallery-card">
           <div class="auro-gallery-preview auro-gallery-preview--buttons">
             <Space
-              ><Button variant="primary" @click="saved = !saved"
+              ><Button type="primary" @click="saved = !saved"
                 ><Icon :name="saved ? 'check' : 'plus'" :size="16" />{{
                   saved ? '已创建' : '创建项目'
                 }}</Button
@@ -83,7 +83,7 @@ const rows = [
             >
             <Space
               ><Tag>默认标签</Tag><Tag v-if="showTag" closable @close="showTag = false">可关闭</Tag
-              ><Button v-else size="small" variant="ghost" @click="showTag = true"
+              ><Button v-else size="small" type="text" @click="showTag = true"
                 >恢复标签</Button
               ></Space
             >

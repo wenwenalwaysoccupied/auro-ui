@@ -19,7 +19,7 @@ const selected = ref('');
       ><Tag :tone="value === '已发布' ? 'success' : 'warning'">{{ value }}</Tag></template
     >
     <template #cell-action="{ row }"
-      ><Button size="small" variant="ghost" @click="selected = String(row.name)"
+      ><Button size="small" type="text" @click="selected = String(row.name)"
         >查看详情</Button
       ></template
     >

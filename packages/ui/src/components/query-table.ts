@@ -145,7 +145,7 @@ export const QueryTable = installable(
               }),
               h(
                 Button,
-                { type: 'submit', variant: 'primary', loading: props.loading },
+                { type: 'primary', htmlType: 'submit', loading: props.loading },
                 () => '查询',
               ),
               h(Button, { onClick: reset, disabled: props.loading }, () => '重置'),

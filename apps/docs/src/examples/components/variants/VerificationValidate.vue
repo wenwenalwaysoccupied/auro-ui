@@ -22,7 +22,7 @@ function validate() {
     <Input v-model="value" label="输入演示验证码" placeholder="输入上方 6 位验证码" />
     <Space>
       <Button @click="validate">校验</Button>
-      <Button variant="secondary" @click="challenge?.refresh()">刷新验证码</Button>
+      <Button type="default" @click="challenge?.refresh()">刷新验证码</Button>
     </Space>
     <p v-if="message" role="status">{{ message }}</p>
   </Space>

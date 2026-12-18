@@ -119,9 +119,9 @@ export const componentExamples = {
     example(
       'variants/ButtonVariants',
       '按钮类型',
-      '主要、次要、文字和危险按钮，按操作层级选择外观。',
+      '通过 type 选择主要、默认、虚线、链接、文字和幽灵按钮。',
     ),
-    example('variants/ButtonSizes', '按钮尺寸', '支持 small、medium、large 三种尺寸。'),
+    example('variants/ButtonSizes', '按钮尺寸', '支持 small、middle、large 三种尺寸。'),
     example('variants/ButtonDisabled', '禁用状态', 'disabled 会阻止用户操作，不触发 click 事件。'),
     example(
       'variants/ButtonLoading',
@@ -135,10 +135,16 @@ export const componentExamples = {
     ),
     example('ButtonsDemo', '点击事件', '监听 click 并更新页面状态。'),
     example(
-      'variants/ButtonSubmit',
-      '表单提交与重置',
-      '设置 type 使用原生表单行为，支持 Enter 提交。',
+      'variants/ButtonAppearance',
+      '危险与幽灵按钮',
+      'danger 标记危险操作，ghost 用于深色背景。',
     ),
+    example(
+      'variants/ButtonShapes',
+      '形状与整行宽度',
+      'shape 控制圆形或胶囊外观，block 撑满父容器。',
+    ),
+    example('variants/ButtonLinks', '链接按钮', 'href 和 target 控制跳转；禁用和加载时阻止跳转。'),
   ],
   input: [
     example('InputDemo', '双向绑定与清空', '使用 v-model 读取输入，通过 clearable 提供清空操作。'),

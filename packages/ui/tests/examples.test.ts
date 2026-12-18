@@ -34,7 +34,7 @@ describe('documentation examples and developer site', () => {
     expect(Object.keys(componentExamples).sort()).toEqual(
       componentCatalog.map((item) => item.name).sort(),
     );
-    expect(Object.values(componentExamples).flat()).toHaveLength(69);
+    expect(Object.values(componentExamples).flat()).toHaveLength(71);
     for (const example of Object.values(componentExamples).flat()) {
       expect(example.component).toBeTruthy();
       expect(example.code).toBe(readFileSync(example.file, 'utf8'));

@@ -73,7 +73,7 @@ try {
   run(['add', '--ignore-scripts', tarballs[0], 'vue@^3.5.26'], consumer);
   writeFileSync(
     join(consumer, 'smoke.mjs'),
-    `import assert from 'node:assert/strict';\nimport { createSSRApp } from 'vue';\nimport { renderToString } from 'vue/server-renderer';\nimport { Button, HeaderMenu } from '@aurorz/ui';\nimport { formatDate, unique } from '@aurorz/utils';\nassert.equal(formatDate(0,'yyyy-MM-dd',{utc:true}),'1970-01-01');\nassert.deepEqual(unique([1,1,2]),[1,2]);\nassert.match(await renderToString(createSSRApp(Button, {variant:'primary'})), /au-button--primary/);\nassert.match(await renderToString(createSSRApp(HeaderMenu, {items:[]})), /nav/);\nawait import('@aurorz/utils/browser');\nawait import('@aurorz/utils/vue');\nconsole.log('ESM, SSR and utility subpaths passed');\n`,
+    `import assert from 'node:assert/strict';\nimport { createSSRApp } from 'vue';\nimport { renderToString } from 'vue/server-renderer';\nimport { Button, HeaderMenu } from '@aurorz/ui';\nimport { formatDate, unique } from '@aurorz/utils';\nassert.equal(formatDate(0,'yyyy-MM-dd',{utc:true}),'1970-01-01');\nassert.deepEqual(unique([1,1,2]),[1,2]);\nassert.match(await renderToString(createSSRApp(Button, {type:'primary'})), /au-button--primary/);\nassert.match(await renderToString(createSSRApp(HeaderMenu, {items:[]})), /nav/);\nawait import('@aurorz/utils/browser');\nawait import('@aurorz/utils/vue');\nconsole.log('ESM, SSR and utility subpaths passed');\n`,
   );
   execFileSync(process.execPath, ['smoke.mjs'], { cwd: consumer, stdio: 'inherit' });
   writeFileSync(

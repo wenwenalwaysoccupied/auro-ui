@@ -33,12 +33,12 @@ const copy = async (value: string) => {
       <div>
         <Button
           size="small"
-          variant="ghost"
+          type="ghost"
           :aria-expanded="expanded"
           :aria-controls="codeId"
           @click="expanded = !expanded"
           ><Icon name="code" :size="14" />{{ expanded ? '收起源码' : '查看源码' }}</Button
-        ><Button size="small" variant="ghost" @click="copy(code)"
+        ><Button size="small" type="ghost" @click="copy(code)"
           ><Icon name="copy" :size="14" />复制</Button
         >
       </div>

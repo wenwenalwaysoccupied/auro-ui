@@ -142,6 +142,73 @@ body {
   border-radius: 3px 3px 0 0;
 }
 
+.auro-github-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 8px;
+  background: #f1f1f1;
+  color: #242424;
+  transition:
+    background-color 140ms ease,
+    transform 140ms ease;
+}
+
+.auro-github-link:hover {
+  background: #e9e9e9;
+  color: #111;
+  transform: translateY(-1px);
+}
+
+.auro-github-link__icon {
+  width: 26px;
+  height: 26px;
+  fill: currentcolor;
+}
+
+.auro-github-link__tooltip {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  z-index: 60;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: #252525;
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -4px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+}
+
+.auro-github-link__tooltip::before {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  background: #252525;
+  content: '';
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.auro-github-link:hover .auro-github-link__tooltip,
+.auro-github-link:focus-visible .auro-github-link__tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 .auro-playground-label {
   font-size: 13px;
   color: #676c61 !important;
@@ -393,8 +460,19 @@ body {
   }
 
   .auro-playground-label {
-    margin-left: auto;
+    margin-left: 16px;
     font-size: 12px;
+  }
+
+  .auro-github-link {
+    width: 42px;
+    height: 42px;
+    margin-left: auto;
+  }
+
+  .auro-github-link__icon {
+    width: 25px;
+    height: 25px;
   }
 
   .auro-topnav {

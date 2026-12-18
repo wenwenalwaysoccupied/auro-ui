@@ -51,7 +51,7 @@ export const Login = installable(
           }),
           slots.verification?.(),
           props.error ? h('p', { class: 'au-field__error', role: 'alert' }, props.error) : null,
-          h(Button, { variant: 'primary', type: 'submit', loading: props.loading }, () => '登录'),
+          h(Button, { type: 'primary', htmlType: 'submit', loading: props.loading }, () => '登录'),
           slots.footer?.(),
         ]);
     },

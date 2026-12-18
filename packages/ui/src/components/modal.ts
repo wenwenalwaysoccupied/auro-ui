@@ -92,7 +92,7 @@ export const Modal = installable(
                           h(
                             Button,
                             {
-                              variant: 'primary',
+                              type: 'primary',
                               loading: props.confirmLoading,
                               onClick: () => {
                                 if (!props.confirmLoading && isTop()) emit('confirm');

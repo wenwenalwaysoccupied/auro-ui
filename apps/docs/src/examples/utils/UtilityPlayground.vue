@@ -261,7 +261,7 @@ onUnmounted(() => {
       <summary>调用示例</summary>
       <div class="auro-tool-call__toolbar">
         <span role="status">{{ copyStatus || codeLabel }}</span>
-        <Button size="small" variant="ghost" @click="copyCode"
+        <Button size="small" type="text" @click="copyCode"
           ><Icon name="copy" :size="14" />复制代码</Button
         >
       </div>

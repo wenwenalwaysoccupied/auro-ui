@@ -4,7 +4,6 @@ import '@aurorz/ui/style.css';
 </script>
 <template>
   <Space direction="vertical" :gap="20" align="flex-start">
-    <Button variant="primary">第一项</Button><Button>第二项</Button
-    ><Button variant="ghost">第三项</Button>
+    <Button type="primary">第一项</Button><Button>第二项</Button><Button type="text">第三项</Button>
   </Space>
 </template>

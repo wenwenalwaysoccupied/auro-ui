@@ -63,6 +63,8 @@
   color: var(--au-color-text);
   font: 500 14px/1.5 var(--au-font);
   white-space: nowrap;
+  text-decoration: none;
+  vertical-align: middle;
   cursor: pointer;
   transition:
     background 160ms,
@@ -75,14 +77,16 @@
   outline-offset: 2px;
 }
 
-.au-button:disabled {
+.au-button:disabled,
+.au-button--disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.au-button:hover:not(:disabled) {
+.au-button:not(:disabled, .au-button--disabled):hover {
   background: var(--au-color-background);
-  border-color: #c5c8ba;
+  border-color: var(--au-color-primary);
+  color: var(--au-color-primary);
 }
 
 .au-button--primary {
@@ -91,21 +95,120 @@
   color: #fff;
 }
 
-.au-button--primary:hover:not(:disabled) {
+.au-button--primary:not(:disabled, .au-button--disabled):hover {
   background: var(--au-color-primary-hover);
   border-color: var(--au-color-primary-hover);
+  color: #fff;
 }
 
-.au-button--danger {
-  background: #fff1ef;
-  color: #b72e29;
-  border-color: #f5cbc5;
+.au-button--dashed {
+  border-style: dashed;
 }
 
-.au-button--ghost {
+.au-button--text,
+.au-button--link {
   box-shadow: none;
   border-color: transparent;
   background: transparent;
+}
+
+.au-button--link {
+  color: var(--au-color-primary);
+}
+
+.au-button--link:not(:disabled, .au-button--disabled):hover {
+  border-color: transparent;
+  background: transparent;
+  color: var(--au-color-primary-hover);
+}
+
+.au-button--text:not(:disabled, .au-button--disabled):hover {
+  border-color: transparent;
+}
+
+.au-button--danger {
+  color: #b72e29;
+  border-color: #b72e29;
+}
+
+.au-button--danger:is(.au-button--text, .au-button--link) {
+  border-color: transparent;
+}
+
+.au-button--danger:not(:disabled, .au-button--disabled):hover {
+  color: #d3433d;
+  border-color: #d3433d;
+  background: #fff1ef;
+}
+
+.au-button--danger.au-button--primary {
+  color: #fff;
+  background: #b72e29;
+}
+
+.au-button--danger.au-button--primary:not(:disabled, .au-button--disabled):hover {
+  color: #fff;
+  background: #d3433d;
+}
+
+.au-button--danger:is(.au-button--text, .au-button--link):hover {
+  border-color: transparent;
+}
+
+.au-button.au-button--ghost {
+  box-shadow: none;
+  border-color: currentcolor;
+  background: transparent;
+  color: #fff;
+}
+
+.au-button--ghost.au-button--primary {
+  color: var(--au-color-primary);
+}
+
+.au-button--ghost.au-button--danger {
+  color: #ff8983;
+}
+
+.au-button.au-button--ghost:not(:disabled, .au-button--disabled):hover {
+  background: transparent;
+  border-color: currentcolor;
+  color: #fff;
+  opacity: 0.8;
+}
+
+.au-button--ghost.au-button--primary:not(:disabled, .au-button--disabled):hover {
+  color: var(--au-color-primary-hover);
+}
+
+.au-button--ghost.au-button--danger:not(:disabled, .au-button--disabled):hover {
+  color: #ffaaa5;
+}
+
+.au-button--block {
+  display: flex;
+  width: 100%;
+}
+
+.au-button--round {
+  border-radius: 999px;
+}
+
+.au-button.au-button--circle {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.au-button.au-button--circle.au-button--small {
+  width: 30px;
+  height: 30px;
+}
+
+.au-button.au-button--circle.au-button--large {
+  width: 46px;
+  height: 46px;
 }
 
 .au-button--small {
@@ -120,8 +223,12 @@
   font-size: 15px;
 }
 
-.au-button:active:not(:disabled) {
+.au-button:active:not(:disabled, .au-button--disabled) {
   transform: translateY(1px);
+}
+
+.au-button.au-button--circle.au-button--block {
+  width: 100%;
 }
 
 /* @component input */
