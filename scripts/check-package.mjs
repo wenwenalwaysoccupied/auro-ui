@@ -31,6 +31,7 @@ try {
     transfer: ['Transfer'],
     alert: ['Alert'],
     switch: ['Switch'],
+    badge: ['Badge'],
   };
   writeFileSync(join(consumer, 'common-entries.json'), JSON.stringify(commonEntries));
   for (const pkg of ['ui', 'utils']) {
@@ -182,6 +183,7 @@ console.log('All new component subpaths, ESM/CJS, plugin installation and SSR pa
     '.au-transfer',
     '.au-alert',
     '.au-switch',
+    '.au-badge',
     '.au-button',
     '.au-spinner',
   ])

@@ -35,6 +35,7 @@ export default defineConfig({
             'transfer',
             'alert',
             'switch',
+            'badge',
           ].map((name) => [name, resolve(import.meta.dirname, 'src/components', name + '.ts')]),
         ),
         ...Object.fromEntries(

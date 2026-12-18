@@ -160,4 +160,11 @@ export const componentCatalog = [
     group: '反馈',
     description: '四种状态提示，支持描述、图标、关闭和自定义操作。',
   },
+  {
+    name: 'badge',
+    title: 'Badge',
+    chinese: '徽标',
+    group: '数据',
+    description: '附着在按钮、头像上的计数角标与小红点，支持溢出上限、零值和独立展示。',
+  },
 ] as const;

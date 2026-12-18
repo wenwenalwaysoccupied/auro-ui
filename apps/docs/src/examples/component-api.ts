@@ -628,4 +628,27 @@ export const componentApi = {
     ],
     notes: ['这是客户端交互演示组件，数字可直接在页面读取。生产环境的身份验证应由服务端完成。'],
   },
+  badge: {
+    props: [
+      prop('value', 'string | number', "''", '徽标数字或文字；负数和非有限数值不显示。'),
+      prop('max', 'number', '99', '数字的显示上限，超过时显示 max+；字符串不截断。'),
+      prop('dot', 'boolean', 'false', '显示小圆点，忽略 value 和 content 插槽的展示内容。'),
+      prop('showZero', 'boolean', 'false', 'value 为数字 0 时是否显示。'),
+      prop('hidden', 'boolean', 'false', '隐藏徽标，保留默认插槽中的内容。'),
+      prop(
+        'type',
+        "'primary' | 'success' | 'warning' | 'danger' | 'info'",
+        "'danger'",
+        '徽标颜色。',
+      ),
+      prop('color', 'string', "''", '自定义背景色，优先于 type。'),
+      prop('offset', '[number, number]', '[0, 0]', '附着角标的像素偏移；正值向右、向下。'),
+      prop('label', 'string', "''", '徽标的可访问名称；默认读取完整数值，小圆点默认为“有新消息”。'),
+    ],
+    slots: [
+      member('default', '—', '需要附着角标的按钮、图标或头像；不传时徽标独立展示。'),
+      member('content', '—', '自定义徽标内容；即使 value 为空或为 0 也显示，hidden 仍然生效。'),
+    ],
+    notes: ['超过上限时 title 和可访问名称保留完整数值。字符串（包括字符串“0”）按文字展示。'],
+  },
 } satisfies Record<string, ComponentApi>;

@@ -1,16 +1,13 @@
 import { test, expect } from '@playwright/test';
 
-test('site consumes only the requested component and style entries from the workspace package', async ({
-  page,
-}) => {
+test('site consumes the Badge subpath and its stylesheet', async ({ page }) => {
   const errors: string[] = [];
   const modules: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('request', (request) => modules.push(decodeURIComponent(request.url())));
   await page.goto('/');
-  await expect(page.getByRole('button', { name: '点击 0 次', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: '下拉菜单', exact: true })).toBeVisible();
-  for (const entry of ['button.js', 'dropdown.js', 'styles/button.css', 'styles/dropdown.css']) {
+  await expect(page.getByRole('button', { name: '收件箱', exact: true })).toBeVisible();
+  for (const entry of ['badge.js', 'styles/badge.css']) {
     expect(
       modules.some((url) => url.includes(`/packages/ui/dist/${entry}`)),
       entry,
@@ -25,33 +22,40 @@ test('site consumes only the requested component and style entries from the work
   expect(errors).toEqual([]);
 });
 
-test('button and dropdown events work together on the plain page', async ({ page }) => {
+test('Badge responds to count, dot, zero and visibility controls', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: '点击 0 次', exact: true }).click();
-  await expect(page.getByRole('button', { name: '点击 1 次', exact: true })).toBeVisible();
-  const trigger = page.getByRole('button', { name: '下拉菜单', exact: true });
-  await trigger.click();
-  await page.getByRole('menuitem', { name: '编辑', exact: true }).click();
-  await expect(page.getByRole('status')).toHaveText('当前操作：编辑');
-  await expect(page.getByRole('menu')).toHaveCount(0);
-  await expect(trigger).toBeFocused();
-  await expect(page.getByRole('button', { name: '点击 1 次', exact: true })).toBeVisible();
+  const inbox = page
+    .locator('.au-badge')
+    .filter({ has: page.getByRole('button', { name: '收件箱', exact: true }) });
+  const indicator = inbox.locator('.au-badge__content');
+  await expect(indicator).toHaveText('8');
+  await page.getByRole('button', { name: '增加数量' }).click();
+  await expect(indicator).toHaveText('9');
+  await page.getByRole('button', { name: '设为 120' }).click();
+  await expect(indicator).toHaveText('99+');
+  await expect(indicator).toHaveAttribute('title', '120');
+  await page.getByRole('button', { name: '收件箱', exact: true }).click();
+  await expect(indicator).toHaveCount(0);
+  await page.getByRole('checkbox', { name: '显示零值' }).check();
+  await expect(indicator).toHaveText('0');
+  await page.getByRole('checkbox', { name: '小红点模式' }).check();
+  await expect(indicator).toHaveClass(/--dot/);
+  await expect(indicator).toHaveText('');
+  await page.getByRole('checkbox', { name: '隐藏徽标' }).check();
+  await expect(indicator).toHaveCount(0);
+  await expect(page.getByRole('button', { name: '收件箱', exact: true })).toBeVisible();
 });
 
-test('dropdown supports keyboard selection and dismissal on mobile', async ({ page }) => {
+test('Badge stays attached to its target on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const trigger = page.getByRole('button', { name: '下拉菜单', exact: true });
-  await trigger.focus();
-  await page.keyboard.press('ArrowDown');
-  await expect(page.getByRole('menuitem', { name: '编辑', exact: true })).toBeFocused();
-  await page.keyboard.press('ArrowDown');
-  await expect(page.getByRole('menuitem', { name: '复制', exact: true })).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(page.getByRole('status')).toHaveText('当前操作：复制');
-  await expect(trigger).toBeFocused();
-  await trigger.click();
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('menu')).toHaveCount(0);
-  await expect(trigger).toBeFocused();
+  const target = page.getByRole('button', { name: '收件箱', exact: true });
+  const badge = page.locator('.au-badge').filter({ has: target }).locator('.au-badge__content');
+  const targetBox = (await target.boundingBox())!;
+  const badgeBox = (await badge.boundingBox())!;
+  expect(Math.abs(badgeBox.x + badgeBox.width / 2 - targetBox.x - targetBox.width)).toBeLessThan(2);
+  expect(Math.abs(badgeBox.y + badgeBox.height / 2 - targetBox.y)).toBeLessThan(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
 });

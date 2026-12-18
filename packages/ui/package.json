@@ -302,7 +302,18 @@
         "default": "./dist/switch.cjs"
       }
     },
-    "./switch/style.css": "./dist/styles/switch.css"
+    "./switch/style.css": "./dist/styles/switch.css",
+    "./badge": {
+      "import": {
+        "types": "./dist/components/badge.d.ts",
+        "default": "./dist/badge.js"
+      },
+      "require": {
+        "types": "./dist/components/badge.d.cts",
+        "default": "./dist/badge.cjs"
+      }
+    },
+    "./badge/style.css": "./dist/styles/badge.css"
   },
   "files": [
     "dist",

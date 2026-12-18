@@ -301,4 +301,16 @@ export const componentExamples = {
       '设置 6 位数字，通过 ref 调用 refresh、validate。',
     ),
   ],
+  badge: [
+    example(
+      'BadgeDemo',
+      '计数、小红点与显示控制',
+      '调整未读数量，切换小红点或隐藏徽标；超过 max 显示上限加号，默认隐藏零值。',
+    ),
+    example(
+      'variants/BadgeAppearance',
+      '独立展示、颜色与偏移',
+      '支持状态颜色、自定义背景色、角标位置偏移和 content 插槽。',
+    ),
+  ],
 } as const;

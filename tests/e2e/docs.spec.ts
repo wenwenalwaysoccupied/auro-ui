@@ -29,7 +29,7 @@ test('5173 documents every component while 5174 remains a plain developer site',
     await expect(page.locator('#props tbody tr').first()).toBeVisible();
   }
   await page.goto('http://127.0.0.1:5174/');
-  await expect(page.getByRole('button', { name: '点击 0 次', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: '收件箱', exact: true })).toBeVisible();
   await expect(page.getByRole('navigation')).toHaveCount(0);
   await expect(page.locator('aside, .auro-example, #props')).toHaveCount(0);
   expect(errors).toEqual([]);

@@ -46,6 +46,9 @@ import { Login } from './components/login.js';
 export { Login } from './components/login.js';
 import { VerificationCode } from './components/verification-code.js';
 export { VerificationCode } from './components/verification-code.js';
+import { Badge } from './components/badge.js';
+export { Badge } from './components/badge.js';
+export type { BadgeType } from './components/badge.js';
 export type {
   MenuItem,
   TableColumn,
@@ -88,6 +91,7 @@ const components = {
   Scrollbar,
   Login,
   VerificationCode,
+  Badge,
 };
 export default {
   install(app: App) {

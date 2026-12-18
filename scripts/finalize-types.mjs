@@ -56,6 +56,7 @@ if (process.argv[2] === 'ui') {
     'transfer',
     'alert',
     'switch',
+    'badge',
   ]) {
     const imports = ['tokens', ...(dependencies[name] ?? [])]
       .map((dep) => `@import './${dep}.css';`)
