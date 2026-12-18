@@ -1,6 +1,6 @@
 {
   "name": "@aurorz/ui",
-  "version": "1.0.0-beta.0",
+  "version": "1.0.0",
   "description": "Auro UI — Vue 3 components with thoughtful defaults",
   "type": "module",
   "main": "./dist/index.cjs",
